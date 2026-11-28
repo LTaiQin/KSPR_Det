@@ -94,30 +94,8 @@ class ZeroShotClassifier(nn.Module):
         #     self.read_npy = True
 
         x = self.linear(x)
-        # noise = torch.randn_like(x) * 0.005
-        # x = x + noise
-        self.count_parameters(self.DDFM)
-        flops = FlopCountAnalysis(self.DDFM, (x, des_feats))
-        print(f"FLOPs for DDFM module: {flops.total() / 1e9:.2f} GFLOPs")
-        x = self.DDFM(x, des_feats)
-        starter, ender = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
-        repetitions = 100
-        timings = torch.zeros((repetitions,))
-
-        # 同步以确保所有之前的CUDA操作都完成了
-        torch.cuda.synchronize()
-
-        # 测量
-        with torch.no_grad():
-            for rep in range(repetitions):
-                starter.record()
-                _ = self.DDFM(x, des_feats)
-                ender.record()
-                torch.cuda.synchronize()  # 等待GPU操作完成
-                timings[rep] = starter.elapsed_time(ender)  # 记录时间 (毫秒)
-        # print(f"DDFM Latency on a batch of {batch_size}:")
-        print(f"  Average: {timings.mean():.3f} ms")
-        print(f"  Standard Deviation: {timings.std():.3f} ms")
+        if des_feats is not None and des_feats.numel() > 0:
+            x = self.DDFM(x, des_feats)
         zs_weight = self.zs_weight
         if self.norm_weight:
             x = self.norm_temperature * F.normalize(x, p=2, dim=1)
@@ -219,7 +197,8 @@ class WeightTransferZeroShotClassifier(nn.Module):
                 if self.norm_weight else zs_weight
         else:
             zs_weight = self.zs_weight
-        x = self.DDFM(x, des_feats)
+        if des_feats is not None and des_feats.numel() > 0:
+            x = self.DDFM(x, des_feats)
         if self.norm_weight:
             x = self.norm_temperature * F.normalize(x, p=2, dim=1)
         x = torch.mm(x, zs_weight)

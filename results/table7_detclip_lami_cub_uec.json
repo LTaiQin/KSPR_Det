@@ -1,0 +1,61 @@
+{
+  "CUB-200": {
+    "0_Class-Name Baseline": {
+      "novel_50way_top1": 64.4878706199461,
+      "delta": 0.0,
+      "oracle_cos": 0.3652423024177551
+    },
+    "1_DetCLIP-style Concept Dict (NeurIPS'22)": {
+      "novel_50way_top1": 64.72371967654986,
+      "delta": 0.23584905660376876,
+      "oracle_cos": 0.3587762415409088
+    },
+    "2_LaMI-DETR-style LLM Relation (ECCV'24)": {
+      "novel_50way_top1": 64.25202156334232,
+      "delta": -0.23584905660376876,
+      "oracle_cos": 0.37262383103370667
+    },
+    "3_KSPR Explicit Atlas Only (Ours)": {
+      "novel_50way_top1": 66.88005390835579,
+      "delta": 2.392183288409697,
+      "oracle_cos": 0.3773070275783539
+    },
+    "4_KSPR Full Stage 5 (Ours)": {
+      "novel_50way_top1": 67.85714285714286,
+      "delta": 3.3692722371967676,
+      "oracle_cos": 0.38270819187164307
+    }
+  },
+  "UECFOOD256": {
+    "0_Class-Name Baseline": {
+      "novel_52way_top1": 61.582109479305736,
+      "delta": 0.0,
+      "all256_top1": 26.85883398163607,
+      "oracle_cos": 0.36147817969322205
+    },
+    "1_DetCLIP-style Concept Dict (NeurIPS'22)": {
+      "novel_52way_top1": 59.74632843791722,
+      "delta": -1.8357810413885147,
+      "all256_top1": 28.186063310355774,
+      "oracle_cos": 0.3594973087310791
+    },
+    "2_LaMI-DETR-style LLM Relation (ECCV'24)": {
+      "novel_52way_top1": 62.75033377837116,
+      "delta": 1.1682242990654217,
+      "all256_top1": 28.383037304232996,
+      "oracle_cos": 0.3650616705417633
+    },
+    "3_KSPR Explicit Atlas Only (Ours)": {
+      "novel_52way_top1": 63.150867823765026,
+      "delta": 1.5687583444592903,
+      "all256_top1": 28.288858663782435,
+      "oracle_cos": 0.3689785897731781
+    },
+    "4_KSPR Full Stage 5 (Ours)": {
+      "novel_52way_top1": 69.34245660881176,
+      "delta": 7.760347129506023,
+      "all256_top1": 30.461601022686967,
+      "oracle_cos": 0.3782195746898651
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/kspr/structured_record.schema.json",
+  "title": "KSPR structured record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "category_id",
+    "domain",
+    "slot_order",
+    "slots",
+    "generator"
+  ],
+  "properties": {
+    "record_id": {"type": "string", "minLength": 1},
+    "category_id": {"type": "string", "minLength": 1},
+    "domain": {"type": "string", "minLength": 1},
+    "slot_order": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cue_id", "text"],
+          "properties": {
+            "cue_id": {"type": "string", "minLength": 1},
+            "text": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "uncertain_cues": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "prompt_sha256", "config_sha256"],
+      "properties": {
+        "model": {"type": "string", "minLength": 1},
+        "revision": {"type": "string"},
+        "prompt_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "config_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      }
+    }
+  }
+}

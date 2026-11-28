@@ -1,0 +1,30 @@
+STATUS: CANONICAL RELEASE PROMPT
+PURPOSE: Describe crop-grounded evidence for base categories only.
+
+[SYSTEM]
+You describe only evidence directly visible inside the provided annotated
+object crop. Do not identify the category. Do not use category names, aliases,
+dataset labels, or candidate labels. Do not infer taste, smell, origin, recipe,
+hidden filling, or preparation steps unless their physical result is directly
+visible. Ignore the plate, background, lighting, camera angle, watermark, and
+packaging. If evidence is uncertain, omit it. Return valid JSON only.
+
+[USER]
+image: <BASE_CATEGORY_ANNOTATED_CROP>
+
+Describe object-intrinsic evidence under these types:
+local_composition, surface_state, texture, shape, color_pattern, and
+visible_part_arrangement.
+
+Return exactly:
+{
+  "description": "<ONE_CATEGORY_NAME_FREE_SENTENCE>",
+  "aspects": [
+    {
+      "type": "<ALLOWED_TYPE>",
+      "text": "<SHORT_VISIBLE_CUE>",
+      "certainty": "high|medium"
+    }
+  ],
+  "excluded_nonvisual_cues": []
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/kspr/candidate_trace.schema.json",
+  "title": "KSPR candidate and critic trace",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category_id", "round", "candidate_id", "text", "scores", "decision"],
+  "properties": {
+    "category_id": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 0, "maximum": 4},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "text": {"type": "string", "minLength": 1},
+    "supporting_structured_cues": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "supporting_atlas_entry_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "excluded_nonvisual_cues": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_fidelity", "semantic_discriminability", "total"],
+      "properties": {
+        "record_fidelity": {"type": "number"},
+        "semantic_discriminability": {"type": "number"},
+        "total": {"type": "number"}
+      }
+    },
+    "decision": {"enum": ["keep", "discard"]},
+    "forbidden_term_hits": {
+      "type": "array",
+      "items": {"type": "string"},
+      "maxItems": 0
+    }
+  }
+}

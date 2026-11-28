@@ -1,0 +1,10 @@
+_BASE_: "../../../../projects2-uecfood-baselines/ovfood_uec/configs/coco/Base-OVD-RCNN-C4.yaml"
+MODEL:
+  ROI_BOX_HEAD:
+    ZEROSHOT_WEIGHT_PATH: "/22liushoulong/first_paper/KSPR_Det/output/uecfood_kspr_probe/atlas_results/uec256_kspr_explicit_atlas.npy"
+  VLM_TRAIN_DES_PATH: "/22liushoulong/datasets/uecfood256/new_ins_des_train/"
+  VLM_EVAL_DES_PATH: "/22liushoulong/datasets/uecfood256/new_ins_des_val/"
+INPUT:
+  TEST_INPUT_TYPE: "custom_with_vlm"
+SEED: 9
+OUTPUT_DIR: "/22liushoulong/projects2-uecfood-baselines/ovfood_uec/output/kspr_explicit_atlas_seed9"

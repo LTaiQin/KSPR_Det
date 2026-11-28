@@ -1,0 +1,37 @@
+{
+  "Class-Name Baseline": {
+    "mean_oracle_cosine": 0.36147817969322205,
+    "std_oracle_cosine": 0.019293084740638733,
+    "mean_oracle_margin": 0.026649078354239464,
+    "proto_to_oracle_top1": 82.35294117647058,
+    "proto_to_oracle_top5": 96.07843137254902
+  },
+  "Shuffled Atlas (R7)": {
+    "mean_oracle_cosine": 0.3616749942302704,
+    "std_oracle_cosine": 0.02047881856560707,
+    "mean_oracle_margin": 0.018965020775794983,
+    "proto_to_oracle_top1": 74.50980392156863,
+    "proto_to_oracle_top5": 94.11764705882352
+  },
+  "Simple Base Retr. (R7-1)": {
+    "mean_oracle_cosine": 0.3684614896774292,
+    "std_oracle_cosine": 0.020327690988779068,
+    "mean_oracle_margin": 0.02195996604859829,
+    "proto_to_oracle_top1": 82.35294117647058,
+    "proto_to_oracle_top5": 98.0392156862745
+  },
+  "Direct-LLM (No Atlas)": {
+    "mean_oracle_cosine": 0.36805716156959534,
+    "std_oracle_cosine": 0.022479845210909843,
+    "mean_oracle_margin": 0.037688929587602615,
+    "proto_to_oracle_top1": 92.15686274509804,
+    "proto_to_oracle_top5": 100.0
+  },
+  "KSPR (Ours)": {
+    "mean_oracle_cosine": 0.3782196044921875,
+    "std_oracle_cosine": 0.02038457803428173,
+    "mean_oracle_margin": 0.0327768549323082,
+    "proto_to_oracle_top1": 92.15686274509804,
+    "proto_to_oracle_top5": 100.0
+  }
+}

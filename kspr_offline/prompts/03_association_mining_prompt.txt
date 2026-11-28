@@ -1,0 +1,33 @@
+STATUS: CANONICAL RELEASE PROMPT
+PURPOSE: Propose source-traceable semantic-to-visibility associations.
+
+[SYSTEM]
+You link structured semantic cues to crop-supported visible evidence. Use only
+the supplied structured record and elite base descriptions. Do not introduce
+new facts. The elite descriptions are numbered in the input. Each retained
+association must cite at least one supporting description number.
+Mark a structured cue as nonvisual when no supplied description supports a
+visible expression. Do not copy source category identities into visible cues.
+Return valid JSON only.
+
+[USER]
+source_category_name: <NORMALIZED_BASE_CATEGORY_NAME>
+structured_record: <STRUCTURED_RECORD_JSON>
+numbered_elite_descriptions: [
+  {"number": 1, "description": "<ELITE_DESCRIPTION_1>"},
+  {"number": 2, "description": "<ELITE_DESCRIPTION_2>"}
+]
+
+Return exactly:
+{
+  "associations": [
+    {
+      "structured_slot": "<SLOT>",
+      "retrieval_key": "<NORMALIZED_ATOMIC_SEMANTIC_CUE>",
+      "visible_cue": "<CATEGORY_NAME_FREE_VISIBLE_EXPRESSION>",
+      "support_description_numbers": [1],
+      "status": "visual|nonvisual|unsupported",
+      "reason": "<SHORT_EVIDENCE_BASED_REASON>"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "0_Photo_Baseline (a photo of a {c}, bird)": {
+    "base_top1": 48.446127946127945,
+    "novel_top1": 46.86293505046466,
+    "all_top1": 48.05032972221212,
+    "novel_top5": 75.50070068508501,
+    "novel_margin": -0.002054428681731224,
+    "novel_50way_top1": 64.4878706199461
+  },
+  "1_MultiTemplate_Baseline (6 bird templates)": {
+    "base_top1": 47.438552188552194,
+    "novel_top1": 45.8930268882805,
+    "all_top1": 47.05217086348427,
+    "novel_top5": 76.71181040464008,
+    "novel_margin": -0.0020200652070343494,
+    "novel_50way_top1": 63.780323450134766
+  },
+  "2_Direct_LLM_Pure (No Base Img, No Atlas)": {
+    "base_top1": 37.37037037037037,
+    "novel_top1": 59.730060198225935,
+    "all_top1": 42.96029282733427,
+    "novel_top5": 89.8788233002143,
+    "novel_margin": 0.006662630941718817,
+    "novel_50way_top1": 65.26280323450135
+  },
+  "3_Direct_LLM+Tmpl (No Base Img, No Atlas)": {
+    "base_top1": 37.26481481481482,
+    "novel_top1": 60.26403040037265,
+    "all_top1": 43.01461871120428,
+    "novel_top5": 87.99133941907175,
+    "novel_margin": 0.005372867453843355,
+    "novel_50way_top1": 65.12803234501348
+  },
+  "4_R7_Shuffled_Atlas+Tmpl (Mismatched)": {
+    "base_top1": 40.64461279461279,
+    "novel_top1": 56.03972631266458,
+    "all_top1": 44.49339117412573,
+    "novel_top5": 84.19457385915597,
+    "novel_margin": 0.0031909155659377575,
+    "novel_50way_top1": 63.982479784366575
+  },
+  "5_KSPR_Text_Atlas_Pure (Base->Novel Only)": {
+    "base_top1": 39.72491582491582,
+    "novel_top1": 59.39714384343872,
+    "all_top1": 44.642972829546544,
+    "novel_top5": 87.20318646802083,
+    "novel_margin": 0.00449765007942915,
+    "novel_50way_top1": 66.88005390835579
+  },
+  "6_KSPR_Text_Atlas+Tmpl (Base->Novel Only)": {
+    "base_top1": 38.99612794612794,
+    "novel_top1": 57.37858048589231,
+    "all_top1": 43.59174108106903,
+    "novel_top5": 86.81463211408611,
+    "novel_margin": 0.003552250564098358,
+    "novel_50way_top1": 63.30862533692723
+  },
+  "7_KSPR_Stage5_Atlas+LLM (Pure Text)": {
+    "base_top1": 35.947643097643095,
+    "novel_top1": 60.015709349352335,
+    "all_top1": 41.964659660570405,
+    "novel_top5": 88.70810024769696,
+    "novel_margin": 0.005423588212579489,
+    "novel_50way_top1": 64.4878706199461
+  },
+  "8_KSPR_Atlas+BaseVisCalib (Zero Novel Leak)": {
+    "base_top1": 0.0,
+    "novel_top1": 61.91976441688675,
+    "all_top1": 15.479941104221687,
+    "novel_top5": 95.43939077676657,
+    "novel_margin": 0.00915768276900053,
+    "novel_50way_top1": 62.02830188679245
+  },
+  "9_KSPR_Stage5+BaseVisCalib (Zero Novel Leak)": {
+    "base_top1": 0.0,
+    "novel_top1": 62.29403623026005,
+    "all_top1": 15.573509057565012,
+    "novel_top5": 95.5040067536853,
+    "novel_margin": 0.009391678497195244,
+    "novel_50way_top1": 62.264150943396224
+  }
+}

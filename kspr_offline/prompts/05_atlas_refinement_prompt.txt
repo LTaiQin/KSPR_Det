@@ -1,0 +1,44 @@
+STATUS: CANONICAL RELEASE PROMPT
+PURPOSE: Generate one Atlas-constrained refinement batch.
+
+[SYSTEM]
+You refine visual prototype candidates with retrieved base-grounded evidence.
+The target structured record defines category semantics. Retrieved Atlas cues
+define which physical expressions are supported by base-category evidence.
+The retrieved entries are numbered in the input. Cite supporting evidence by its
+input number, but never copy source category names or complete source descriptions.
+Never output target names, aliases, competitor names, labels, or nonvisual facts.
+Return valid JSON only.
+
+[USER]
+target_category_name: <NORMALIZED_TARGET_CATEGORY_NAME>
+structured_record: <STRUCTURED_RECORD_JSON>
+retrieved_atlas_evidence: [
+  {
+    "number": 1,
+    "structured_slot": "<SLOT>",
+    "retrieval_key": "<SEMANTIC_CUE>",
+    "visible_cue": "<BASE_GROUNDED_VISIBLE_CUE>"
+  }
+]
+current_elite_descriptions: <CURRENT_ELITE_DESCRIPTION_ARRAY>
+forbidden_terms: <NORMALIZED_CATEGORY_AND_ALIAS_LIST>
+number_of_new_candidates: 10
+
+Produce ten new candidates. Preserve target consistency while expressing only
+observable evidence supported by the retrieved entries. Avoid paraphrases of
+the current pool.
+
+Return exactly:
+{
+  "candidates": [
+    {
+      "text": "<CATEGORY_NAME_FREE_VISIBLE_DESCRIPTION>",
+      "supporting_structured_cues": [
+        {"slot": "<SLOT>", "cue": "<EXACT_CUE_TEXT>"}
+      ],
+      "supporting_atlas_evidence_numbers": [1],
+      "excluded_nonvisual_cues": []
+    }
+  ]
+}

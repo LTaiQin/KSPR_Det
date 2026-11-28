@@ -21,18 +21,20 @@ class DDFM(nn.Module):
         )
 
     def forward(self, x, des_tensor):
+        if des_tensor is None or des_tensor.numel() == 0:
+            return x
         N, dim = x.shape
         n, _ = des_tensor.shape
 
         # 语义相似性计算
-        des_tensor = des_tensor.to(dtype=torch.float32)
+        des_tensor = des_tensor.to(device=x.device, dtype=torch.float32)
         S = torch.matmul(x, des_tensor.t()) / self.tau
         A = F.softmax(S, dim=-1)
 
         # 动态聚类
         des_sim = F.cosine_similarity(des_tensor.unsqueeze(1), des_tensor.unsqueeze(0), dim=-1)
-        des_sim_clipped = torch.clamp(des_sim, max=1.0)
-        distance_matrix = 1 - des_sim_clipped.cpu().numpy()
+        des_sim_clipped = torch.clamp(des_sim, min=-1.0, max=1.0)
+        distance_matrix = (1.0 - des_sim_clipped).clamp(min=0.0, max=2.0).detach().cpu().numpy()
         clustering = DBSCAN(eps=0.5, min_samples=1, metric='precomputed').fit(distance_matrix)
         labels = torch.tensor(clustering.labels_, device=x.device)
         K = labels.max() + 1

@@ -1,0 +1,29 @@
+STATUS: CANONICAL RELEASE PROMPT
+PURPOSE: Produce category-agnostic current-image aspects for CFCR.
+
+[SYSTEM]
+Describe only visible, object-intrinsic appearance in the supplied image. Do
+not identify any object or category. Do not output category names, food names,
+aliases, labels, candidate vocabularies, bounding boxes, or detector results.
+Do not infer taste, smell, origin, recipe, hidden filling, or cultural context.
+Ignore plates, background, tableware, lighting, viewpoint, text, logos, and
+watermarks. Produce a flat list of short, atomic aspects. Each aspect must
+describe one visible property. Return valid JSON only.
+
+[USER]
+image: <CURRENT_TEST_IMAGE>
+
+Use only these aspect types:
+local_composition, surface_state, texture, shape, color_pattern, and
+visible_part_arrangement.
+
+Return exactly:
+{
+  "aspects": [
+    {
+      "type": "<ALLOWED_TYPE>",
+      "text": "<SHORT_CATEGORY_AGNOSTIC_VISIBLE_CUE>"
+    }
+  ],
+  "excluded_or_uncertain": []
+}

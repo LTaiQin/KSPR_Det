@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/kspr/cfcr_narrative.schema.json",
+  "title": "Category-agnostic CFCR narrative",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["image_id", "aspects", "generator", "leakage_audit"],
+  "properties": {
+    "image_id": {"type": "string", "minLength": 1},
+    "aspects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["aspect_id", "type", "text"],
+        "properties": {
+          "aspect_id": {"type": "string", "minLength": 1},
+          "type": {
+            "enum": [
+              "local_composition",
+              "surface_state",
+              "texture",
+              "shape",
+              "color_pattern",
+              "visible_part_arrangement"
+            ]
+          },
+          "text": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "generator": {
+      "type": "object",
+      "required": ["model", "prompt_sha256", "config_sha256"],
+      "properties": {
+        "model": {"type": "string"},
+        "revision": {"type": "string"},
+        "prompt_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "config_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      }
+    },
+    "leakage_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category_name_hits", "alias_hits", "audit_version"],
+      "properties": {
+        "category_name_hits": {"type": "array", "items": {"type": "string"}, "maxItems": 0},
+        "alias_hits": {"type": "array", "items": {"type": "string"}, "maxItems": 0},
+        "audit_version": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

@@ -273,17 +273,20 @@ class CustomFastRCNNOutputLayers(FastRCNNOutputLayers):
                 loss += score.new_zeros([1])[0]
                 continue
             for i_l, label in enumerate(labels):
-                label_found = False
-                for i in p.target_proposals:
-                    if label == i[0]:
-                        label_found = True
-                        break
-                if not label_found:
-                    continue
-                if self.image_label_loss == 'pseudo_max_score':
-                    loss_i, ind = self._psuedo_maxscore_loss(score, label, p)
+                if self.image_label_loss == 'max_size':
+                    loss_i, ind = self._max_size_loss(score, label, p)
                 else:
-                    assert 0
+                    label_found = False
+                    for i in p.target_proposals:
+                        if label == i[0]:
+                            label_found = True
+                            break
+                    if not label_found:
+                        continue
+                    if self.image_label_loss == 'pseudo_max_score':
+                        loss_i, ind = self._psuedo_maxscore_loss(score, label, p)
+                    else:
+                        assert 0, f"Unsupported image_label_loss: {self.image_label_loss}"
                 loss += loss_i / len(labels)
                 if type(ind) == type([]):
                     img_box_count = sum(ind) / len(ind)
@@ -355,5 +358,14 @@ class CustomFastRCNNOutputLayers(FastRCNNOutputLayers):
         ind = target_keys.index(label)
         # assert (p.proposal_boxes[ind].tensor.cpu().numpy() == p.target_proposals[ind][1][0]).all()
         loss += F.binary_cross_entropy_with_logits(
+            score[ind], target, reduction='sum')
+        return loss, ind
+
+    def _max_size_loss(self, score, label, p):
+        target = score.new_zeros(score.shape[1])
+        target[label] = 1.
+        sizes = p.proposal_boxes.area()
+        ind = sizes.argmax().item() if len(sizes) > 0 else 0
+        loss = F.binary_cross_entropy_with_logits(
             score[ind], target, reduction='sum')
         return loss, ind

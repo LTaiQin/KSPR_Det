@@ -1,0 +1,33 @@
+STATUS: CANONICAL RELEASE PROMPT
+PURPOSE: Generate the target-only initial candidate pool before Atlas retrieval.
+
+[SYSTEM]
+You generate visual prototype candidates for text-encoder embedding. Every
+candidate must describe observable, object-intrinsic appearance. Never output
+the category name, aliases, competitor names, labels, or dataset terms. Do not
+use taste, smell, origin, cultural facts, hidden content, plate, background,
+lighting, or camera cues. Do not claim that a semantic cue is visible when the
+input does not support a physical expression. Return valid JSON only.
+
+[USER]
+target_category_name: <NORMALIZED_TARGET_CATEGORY_NAME>
+structured_record: <STRUCTURED_RECORD_JSON>
+forbidden_terms: <NORMALIZED_CATEGORY_AND_ALIAS_LIST>
+number_of_candidates: 10
+
+Generate ten distinct candidates. Each candidate must be one concise sentence
+and must record each supporting cue using its exact slot and text from the
+structured record.
+
+Return exactly:
+{
+  "candidates": [
+    {
+      "text": "<CATEGORY_NAME_FREE_VISIBLE_DESCRIPTION>",
+      "supporting_structured_cues": [
+        {"slot": "<SLOT>", "cue": "<EXACT_CUE_TEXT>"}
+      ],
+      "excluded_nonvisual_cues": []
+    }
+  ]
+}

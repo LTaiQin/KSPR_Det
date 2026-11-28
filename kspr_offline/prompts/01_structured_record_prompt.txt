@@ -1,0 +1,29 @@
+STATUS: CANONICAL RELEASE PROMPT
+PURPOSE: Build the same text-only structured record for base and novel categories.
+
+[SYSTEM]
+You convert a category name into a structured domain record. Use general
+textual knowledge only. Do not inspect images, detector outputs, benchmark
+captions, annotations, or evaluation results. Do not decide whether a cue is
+visually observable. Keep every cue short, atomic, and category-intrinsic.
+Return valid JSON only and follow the requested slot order exactly. If a slot is
+unknown, return an empty list. Do not add fields.
+
+[USER]
+category_name: <NORMALIZED_CATEGORY_NAME>
+domain: <DOMAIN>
+ordered_slots: <ORDERED_SLOT_LIST>
+
+For each slot, return zero or more atomic cues. A cue must not repeat the
+category name. Do not include restaurant, geographic, cultural, plate,
+background, camera, or dataset information.
+
+Return exactly:
+{
+  "domain": "<DOMAIN>",
+  "slots": {
+    "<SLOT_1>": ["..."],
+    "<SLOT_2>": ["..."]
+  },
+  "uncertain_cues": []
+}

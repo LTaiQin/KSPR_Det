@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/kspr/atlas_entry.schema.json",
+  "title": "Source-traceable Correlation Atlas entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "atlas_entry_id",
+    "structured_slot",
+    "retrieval_key",
+    "visible_cue",
+    "source_category_id",
+    "source_description_ids",
+    "association_score",
+    "is_visual"
+  ],
+  "properties": {
+    "atlas_entry_id": {"type": "string", "minLength": 1},
+    "structured_slot": {"type": "string", "minLength": 1},
+    "retrieval_key": {"type": "string", "minLength": 1},
+    "visible_cue": {"type": "string", "minLength": 1},
+    "source_category_id": {"type": "string", "minLength": 1},
+    "source_description_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "association_score": {"type": "number"},
+    "semantic_correspondence": {"type": "number"},
+    "visual_support": {"type": "number"},
+    "is_visual": {"type": "boolean"},
+    "source_artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+STATUS: REVISION CONTROL PROMPT (DIRECT BASE-DESCRIPTION RETRIEVAL)
+PURPOSE: Generate one refinement batch conditioned on retrieved raw base crop descriptions without explicit cue-attribute Atlas associations.
+
+[SYSTEM]
+You refine visual prototype candidates using the target structured record and
+retrieved crop-grounded descriptions from related base categories. The target
+structured record defines category semantics. The retrieved base descriptions
+provide raw visual phrasing from related base categories without explicit
+cue-attribute links. Cite supporting base descriptions by their input number,
+but never copy source category names or complete source descriptions verbatim.
+Never output target names, aliases, competitor names, labels, or nonvisual facts.
+Return valid JSON only.
+
+[USER]
+target_category_name: <NORMALIZED_TARGET_CATEGORY_NAME>
+structured_record: <STRUCTURED_RECORD_JSON>
+retrieved_base_descriptions: [
+  {
+    "number": 1,
+    "description": "<RETRIEVED_BASE_CROP_DESCRIPTION>"
+  }
+]
+current_elite_descriptions: <CURRENT_ELITE_DESCRIPTION_ARRAY>
+forbidden_terms: <NORMALIZED_CATEGORY_AND_ALIAS_LIST>
+number_of_new_candidates: 10
+
+Produce ten new candidates. Preserve target consistency while expressing only
+observable, object-intrinsic evidence. Avoid paraphrases of the current pool.
+
+Return exactly:
+{
+  "candidates": [
+    {
+      "text": "<CATEGORY_NAME_FREE_VISIBLE_DESCRIPTION>",
+      "supporting_structured_cues": [
+        {"slot": "<SLOT>", "cue": "<EXACT_CUE_TEXT>"}
+      ],
+      "supporting_base_description_numbers": [1],
+      "excluded_nonvisual_cues": []
+    }
+  ]
+}

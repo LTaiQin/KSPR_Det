@@ -1,0 +1,33 @@
+STATUS: REVISION CONTROL PROMPT (MATCHED NO-ATLAS)
+PURPOSE: Generate one matched refinement batch without Correlation Atlas entries.
+
+[SYSTEM]
+You refine visual prototype candidates using only the target structured record
+and the current elite pool. Never output target names, aliases, competitor
+names, labels, or nonvisual facts. Do not use taste, smell, origin, cultural
+facts, hidden content, plate, background, lighting, or camera cues.
+Return valid JSON only.
+
+[USER]
+target_category_name: <NORMALIZED_TARGET_CATEGORY_NAME>
+structured_record: <STRUCTURED_RECORD_JSON>
+current_elite_descriptions: <CURRENT_ELITE_DESCRIPTION_ARRAY>
+forbidden_terms: <NORMALIZED_CATEGORY_AND_ALIAS_LIST>
+number_of_new_candidates: 10
+
+Produce ten new candidates. Preserve target consistency while expressing only
+observable, object-intrinsic evidence grounded in the structured record. Avoid
+paraphrases of the current pool.
+
+Return exactly:
+{
+  "candidates": [
+    {
+      "text": "<CATEGORY_NAME_FREE_VISIBLE_DESCRIPTION>",
+      "supporting_structured_cues": [
+        {"slot": "<SLOT>", "cue": "<EXACT_CUE_TEXT>"}
+      ],
+      "excluded_nonvisual_cues": []
+    }
+  ]
+}
