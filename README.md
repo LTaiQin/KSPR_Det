@@ -94,54 +94,20 @@ Under a shared frozen CLIP ViT-B/32 RKD detector across all **4,836 `val2017` im
 ## Model Zoo: Results, Prototypes (.npy) & Weights (.pth)
 
 - All **29 `.npy` prototype matrices** (`10.51 MB` total) are hosted directly in [`weights/prototypes/`](weights/prototypes/) and can be passed directly to `MODEL.ROI_BOX_HEAD.ZEROSHOT_WEIGHT_PATH`.
-- Detector checkpoints (`.pth`, `295–369 MB` each) exceed GitHub's 100 MB Git file limit; live checkpoints use implicit clickable `[Weights]` links below (the ZSFooD peak checkpoint on [Hugging Face](https://huggingface.co/LTaiQin/DPDN-Det) and the zero-retraining OV-COCO RKD backbone from upstream Object-Centric OVD; remaining 14 ablation/transfer checkpoints are marked `Pending` until cloud/release upload completes).
+- Detector checkpoints (`.pth`, `295–369 MB` each) exceed GitHub's 100 MB Git file limit; live checkpoints use implicit clickable `[Weights]` links below (the ZSFooD peak checkpoint on [Hugging Face](https://huggingface.co/LTaiQin/DPDN-Det) and the zero-retraining OV-COCO RKD backbone from upstream Object-Centric OVD; remaining 5 core checkpoints marked `Pending` until cloud/release upload completes).
 
 | Ref | Benchmark & Setting | Result (AP50 N / B / All) | Prototype (.npy) | Checkpoint |
 |:--|:--|:--:|:--|:--:|
-| `Table 4/5` | ZSFooD — Class-name (caption-free) | `10.86 / 87.88 / 70.14` | [`zsfood_classname.npy`](weights/prototypes/zsfood/zsfood_classname.npy) | Pending |
-| `Table 5` | ZSFooD — CFCR only (caption-free) | `10.51 / 90.67 / 72.20` | [`zsfood_classname.npy`](weights/prototypes/zsfood/zsfood_classname.npy) | Pending |
-| `Table 4/5` | ZSFooD — KSPR (caption-free) | `21.72 / 90.52 / 74.67` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | Pending |
-| `Table 5/S5` | ZSFooD — KSPR-Det (caption-free) | `24.30 / 91.18 / 75.77` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | Pending |
-| `Table 1/5` | **ZSFooD — KSPR-Det + CFCR (peak)** | **`29.13 / 88.87 / 75.11`** | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | [Weights](https://huggingface.co/LTaiQin/DPDN-Det/resolve/main/model_best.pth) |
-| `Table S5` | ZSFooD — Transformer fusion | `27.65 / 88.09 / 74.17` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | Pending |
-| `Table S5` | ZSFooD — Mamba fusion | `27.93 / 89.52 / 75.33` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | Pending |
-| `Table 4` | ZSFooD — LLM baseline | `9.23 / 89.63 / 71.11` | [`zsfood_llm_baseline.npy`](weights/prototypes/zsfood/zsfood_llm_baseline.npy) | Pending |
-| `Ablation` | ZSFooD — LLM + CFCR | `11.41 / 90.95 / 72.63` | [`zsfood_llm_baseline.npy`](weights/prototypes/zsfood/zsfood_llm_baseline.npy) | Pending |
-| `Table 1/6` | UEC FOOD 256 — Class-name | `9.89 / 11.80 / 11.11` | [`uec256_photo_baseline.npy`](weights/prototypes/uecfood256/uec256_photo_baseline.npy) | Pending |
-| `Table 1/6` | **UEC FOOD 256 — KSPR-Det + CFCR** | **`30.67 / 23.41 / 26.02`** | [`uec256_kspr_iter12.npy`](weights/prototypes/uecfood256/uec256_kspr_iter12.npy) | Pending |
+| `Table 1/5` | **ZSFooD — KSPR-Det + CFCR (ours)** | **`29.13 / 88.87 / 75.11`** | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | [Weights](https://huggingface.co/LTaiQin/DPDN-Det/resolve/main/model_best.pth) |
+| `Table 4/5` | ZSFooD — KSPR (offline only) | `21.72 / 90.52 / 74.67` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | Pending |
+| `Table 1/6` | **UEC FOOD 256 — KSPR-Det + CFCR (ours)** | **`30.67 / 23.41 / 26.02`** | [`uec256_kspr_iter12.npy`](weights/prototypes/uecfood256/uec256_kspr_iter12.npy) | Pending |
+| `Table 7/8` | **OV-COCO — Full General KSPR (zero retraining)** | **`26.49 / 54.45 / 47.14`** | [`coco80_full_general_kspr.npy`](weights/prototypes/ovcoco/coco80_full_general_kspr.npy) | [Weights](https://github.com/hanoonaR/object-centric-ovd/releases/download/v1.0/coco_ovd_rkd.pth) |
 | `Table S7` | ZSFooD — CLIFF + KSPR transfer | `17.54 / 88.91 / 72.47` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | Pending |
-| `Table S12` | Stanford Dogs — Class-name | `38.58 / 54.83 / 50.77` | [`stanford_dogs_classname.npy`](weights/prototypes/fine_grained_domains/stanford_dogs_classname.npy) | Pending |
 | `Table S12` | Stanford Dogs — KSPR | `47.57 / 58.33 / 55.64` | [`stanford_dogs_kspr_iter6.npy`](weights/prototypes/fine_grained_domains/stanford_dogs_kspr_iter6.npy) | Pending |
 | `Table S12` | Stanford Cars — KSPR | `22.86 / 70.08 / 58.04` | [`stanford_cars_kspr_iter6.npy`](weights/prototypes/fine_grained_domains/stanford_cars_kspr_iter6.npy) | Pending |
-| `Table 7/8` | **OV-COCO — Full General KSPR** | **`26.49 / 54.45 / 47.14`** | [`coco80_full_general_kspr.npy`](weights/prototypes/ovcoco/coco80_full_general_kspr.npy) | [Weights](https://github.com/hanoonaR/object-centric-ovd/releases/download/v1.0/coco_ovd_rkd.pth) |
-| `Table 8` | OV-COCO — Base→Novel Atlas Transfer | `26.40 / 54.42 / 47.09` | [`coco80_atlas_transfer_only.npy`](weights/prototypes/ovcoco/coco80_atlas_transfer_only.npy) | [Weights](https://github.com/hanoonaR/object-centric-ovd/releases/download/v1.0/coco_ovd_rkd.pth) |
-| `Table 8` | OV-COCO — No-Atlas Direct Desc. | `26.10 / 54.44 / 47.03` | [`coco80_r7_no_atlas.npy`](weights/prototypes/ovcoco/coco80_r7_no_atlas.npy) | [Weights](https://github.com/hanoonaR/object-centric-ovd/releases/download/v1.0/coco_ovd_rkd.pth) |
-| `Table 8` | OV-COCO — Shuffled Atlas | `25.70 / 54.44 / 46.92` | [`coco80_r7_shuffled_atlas.npy`](weights/prototypes/ovcoco/coco80_r7_shuffled_atlas.npy) | [Weights](https://github.com/hanoonaR/object-centric-ovd/releases/download/v1.0/coco_ovd_rkd.pth) |
-| `Table S15/S17` | UEC FOOD 256 — KSPR Stage-5 Final | `69.34%` N / `30.46%` All (Top-1) | [`uec256_kspr_stage5_final.npy`](weights/prototypes/uecfood256/uec256_kspr_stage5_final.npy) | — (frozen CLIP) |
-| `Table S15` | UEC FOOD 256 — Explicit Atlas Only | `63.15%` N / `28.29%` All (Top-1) | [`uec256_kspr_explicit_atlas.npy`](weights/prototypes/uecfood256/uec256_kspr_explicit_atlas.npy) | — (frozen CLIP) |
-| `Table S15/S17` | UEC FOOD 256 — Direct LLM (No Atlas) | `70.03%` N / `30.09%` All (Top-1) | [`uec256_direct_llm.npy`](weights/prototypes/uecfood256/uec256_direct_llm.npy) | — (frozen CLIP) |
-| `Table S15/S17` | UEC FOOD 256 — Simple Base Retrieval | `61.63%` N / `28.49%` All (Top-1) | [`uec256_r7_1_simple_retrieval.npy`](weights/prototypes/uecfood256/uec256_r7_1_simple_retrieval.npy) | — (frozen CLIP) |
-| `Table S15/S17` | UEC FOOD 256 — Shuffled Atlas | `58.68%` N / `25.94%` All (Top-1) | [`uec256_r7_shuffled_atlas.npy`](weights/prototypes/uecfood256/uec256_r7_shuffled_atlas.npy) | — (frozen CLIP) |
 | `Table S12` | CUB-200-2011 — KSPR Prototype | `67.86%` Novel Top-1 | [`cub200_kspr_iter16.npy`](weights/prototypes/fine_grained_domains/cub200_kspr_iter16.npy) | — (frozen CLIP) |
 
-<details>
-<summary>Table S11: 11 LVLM Backbone Sensitivity Prototype Matrices (ZSFooD, 228×512)</summary>
-
-All 11 LVLM prototype caches (`fp32`, `(228, 512)`) are included directly under [`weights/prototypes/lvlm_sensitivity_table_s11/`](weights/prototypes/lvlm_sensitivity_table_s11/):
-
-- [`doubao_seed_1_6_vision.npy`](weights/prototypes/lvlm_sensitivity_table_s11/doubao_seed_1_6_vision.npy)
-- [`gemini25_flash.npy`](weights/prototypes/lvlm_sensitivity_table_s11/gemini25_flash.npy)
-- [`glm_4_5v.npy`](weights/prototypes/lvlm_sensitivity_table_s11/glm_4_5v.npy)
-- [`gpt5_snapshot.npy`](weights/prototypes/lvlm_sensitivity_table_s11/gpt5_snapshot.npy)
-- [`grok4_snapshot.npy`](weights/prototypes/lvlm_sensitivity_table_s11/grok4_snapshot.npy)
-- [`qwen25_vl_3b.npy`](weights/prototypes/lvlm_sensitivity_table_s11/qwen25_vl_3b.npy)
-- [`qwen25_vl_7b.npy`](weights/prototypes/lvlm_sensitivity_table_s11/qwen25_vl_7b.npy)
-- [`qwen25_vl_32b.npy`](weights/prototypes/lvlm_sensitivity_table_s11/qwen25_vl_32b.npy)
-- [`qwen25_vl_72b_iter05.npy`](weights/prototypes/lvlm_sensitivity_table_s11/qwen25_vl_72b_iter05.npy)
-- [`qwen_vl_max.npy`](weights/prototypes/lvlm_sensitivity_table_s11/qwen_vl_max.npy)
-- [`qwen_vl_plus.npy`](weights/prototypes/lvlm_sensitivity_table_s11/qwen_vl_plus.npy)
-
-</details>
+> Additional baseline, ablation, and 11-LVLM sensitivity (Table S11) prototype caches are also included under [`weights/prototypes/`](weights/prototypes/) (29 `.npy` files total).
 
 ### Evaluation Logs & Raw JSON Outputs
 
