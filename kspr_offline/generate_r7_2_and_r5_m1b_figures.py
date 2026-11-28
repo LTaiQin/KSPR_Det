@@ -18,12 +18,16 @@ from pathlib import Path
 import clip
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.gridspec import GridSpec
 import numpy as np
 import torch
 from PIL import Image, ImageOps
+
+for _ttf in Path("/usr/share/fonts/truetype/liberation2").glob("LiberationSerif-*.ttf"):
+    fm.fontManager.addfont(str(_ttf))
 
 
 def load_crop_uniform(img_path: Path, bbox, aspect=4.0 / 3.0, out_w=480):
@@ -97,7 +101,8 @@ def main():
                 break
 
     plt.rcParams.update({
-        "font.family": "DejaVu Sans",
+        "font.family": "Liberation Serif",
+        "font.serif": ["Liberation Serif", "Times New Roman"],
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
     })
@@ -347,22 +352,22 @@ def main():
                 sp.set_linewidth(1.5 if row == 0 else 2.0)
 
             if row == 0:
-                ax_img.set_title(display_name, fontsize=13.0, fontweight="bold", color=SLATE_DARK, pad=9)
+                ax_img.set_title(display_name, fontsize=14.0, fontweight="bold", color=SLATE_DARK, pad=9)
 
             # Subtle glass-like variance caption pill at bottom-left of image
             ax_img.text(
                 0.03, 0.05, note,
                 transform=ax_img.transAxes, ha="left", va="bottom",
-                fontsize=8.6, color="white", fontweight="medium",
-                bbox=dict(boxstyle="round,pad=0.26,rounding_size=0.16", facecolor="#0F172A", alpha=0.76, edgecolor="none"),
+                fontsize=9.6, color="white", fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.28,rounding_size=0.16", facecolor="#0F172A", alpha=0.80, edgecolor="none"),
             )
             # Clean status badge top-right
             badge_bg = TEAL_ACCENT if k_ok else CORAL_ACCENT
             ax_img.text(
                 0.97, 0.94, "Correct" if k_ok else "Missed",
                 transform=ax_img.transAxes, ha="right", va="top",
-                fontsize=8.4, fontweight="bold", color="white",
-                bbox=dict(boxstyle="round,pad=0.24,rounding_size=0.18", facecolor=badge_bg, alpha=0.92, edgecolor="none"),
+                fontsize=9.4, fontweight="bold", color="white",
+                bbox=dict(boxstyle="round,pad=0.25,rounding_size=0.18", facecolor=badge_bg, alpha=0.92, edgecolor="none"),
             )
 
             # Align ax_bar horizontally to match ax_img's exact rendered pixel width!
@@ -377,35 +382,35 @@ def main():
             ax_bar.axis("off")
             draw_rounded_rect(ax_bar, 0.0, 0.02, 1.0, 0.94, facecolor="#F8FAFC", edgecolor="#E2E8F0", lw=1.0, radius=0.07)
 
-            # Horizontal dual bars scaled cleanly to [0, 0.45]
+            # Horizontal dual bars scaled cleanly to [0, 0.46]
             max_sim = 0.46
-            bar_x0, bar_maxw = 0.305, 0.360
+            bar_x0, bar_maxw = 0.315, 0.315
 
             # Row A: Class-Name
-            ax_bar.text(0.032, 0.67, "Class-Name", transform=ax_bar.transAxes, ha="left", va="center",
-                        fontsize=8.1, color=SLATE_MID, fontweight="medium")
-            draw_rounded_rect(ax_bar, bar_x0, 0.56, bar_maxw, 0.22, facecolor="#E2E8F0", edgecolor="none", radius=0.04, zorder=2)
-            draw_rounded_rect(ax_bar, bar_x0, 0.56, bar_maxw * min(1.0, s_base / max_sim), 0.22,
+            ax_bar.text(0.030, 0.68, "Class-Name", transform=ax_bar.transAxes, ha="left", va="center",
+                        fontsize=9.6, color=SLATE_MID, fontweight="bold")
+            draw_rounded_rect(ax_bar, bar_x0, 0.57, bar_maxw, 0.22, facecolor="#E2E8F0", edgecolor="none", radius=0.04, zorder=2)
+            draw_rounded_rect(ax_bar, bar_x0, 0.57, bar_maxw * min(1.0, s_base / max_sim), 0.22,
                               facecolor="#94A3B8", edgecolor="none", radius=0.04, zorder=3)
-            ax_bar.text(bar_x0 + bar_maxw + 0.025, 0.67, f"{s_base:.3f}", transform=ax_bar.transAxes,
-                        ha="left", va="center", fontsize=8.2, color=SLATE_MID, fontweight="bold")
+            ax_bar.text(bar_x0 + bar_maxw + 0.024, 0.68, f"{s_base:.3f}", transform=ax_bar.transAxes,
+                        ha="left", va="center", fontsize=9.6, color=SLATE_MID, fontweight="bold")
 
             # Row B: KSPR (Ours)
-            ax_bar.text(0.032, 0.29, "KSPR (Ours)", transform=ax_bar.transAxes, ha="left", va="center",
-                        fontsize=8.1, color=TEAL_DARK, fontweight="bold")
+            ax_bar.text(0.030, 0.29, "KSPR (Ours)", transform=ax_bar.transAxes, ha="left", va="center",
+                        fontsize=9.6, color=TEAL_DARK, fontweight="bold")
             draw_rounded_rect(ax_bar, bar_x0, 0.18, bar_maxw, 0.22, facecolor="#E2E8F0", edgecolor="none", radius=0.04, zorder=2)
             draw_rounded_rect(ax_bar, bar_x0, 0.18, bar_maxw * min(1.0, s_kspr / max_sim), 0.22,
                               facecolor=TEAL_ACCENT, edgecolor="none", radius=0.04, zorder=3)
             delta_color = TEAL_DARK if delta >= 0 else "#B45309"
-            ax_bar.text(bar_x0 + bar_maxw + 0.025, 0.29, f"{s_kspr:.3f} ({delta:+.3f})", transform=ax_bar.transAxes,
-                        ha="left", va="center", fontsize=8.0, color=delta_color, fontweight="bold")
+            ax_bar.text(bar_x0 + bar_maxw + 0.024, 0.29, f"{s_kspr:.3f} ({delta:+.3f})", transform=ax_bar.transAxes,
+                        ha="left", va="center", fontsize=9.4, color=delta_color, fontweight="bold")
 
     # Left rotated row labels
     for r_idx, (r_lbl, r_col) in enumerate(row_labels):
         pos = outer_gs[r_idx, 0].get_position(fig2)
         yc = pos.y0 + pos.height * 0.55
         fig2.text(0.025, yc, r_lbl, rotation=90, ha="center", va="center",
-                  fontsize=12.0, fontweight="bold", color=r_col)
+                  fontsize=13.0, fontweight="bold", color=r_col)
 
     fig2.savefig(fig_dir / "Fig_R5_M1b_Atypical_Instance_Robustness.pdf", dpi=300)
     fig2.savefig(fig_dir / "Fig_R5_M1b_Atypical_Instance_Robustness.png", dpi=240)

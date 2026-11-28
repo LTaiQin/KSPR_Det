@@ -16,11 +16,15 @@ from pathlib import Path
 import clip
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.gridspec import GridSpec
 import torch
 from PIL import Image, ImageOps
+
+for _ttf in Path("/usr/share/fonts/truetype/liberation2").glob("LiberationSerif-*.ttf"):
+    fm.fontManager.addfont(str(_ttf))
 
 
 def draw_styled_paragraph(ax, x_start, y_top, max_w, segments, line_h=0.145, fontsize=9.8):
@@ -39,13 +43,13 @@ def draw_styled_paragraph(ax, x_start, y_top, max_w, segments, line_h=0.145, fon
     }
 
     # Measure space width once in axes units
-    t_sp = ax.text(0, 0, " ", fontsize=fontsize, fontfamily="serif", alpha=0.0, transform=ax.transAxes)
+    t_sp = ax.text(0, 0, " ", fontsize=fontsize, fontfamily="Liberation Serif", alpha=0.0, transform=ax.transAxes)
     bb_sp = t_sp.get_window_extent(renderer=renderer)
     t_sp.remove()
     sp_w = inv.transform((bb_sp.x1, bb_sp.y1))[0] - inv.transform((bb_sp.x0, bb_sp.y0))[0]
 
     def measure(word, st):
-        t = ax.text(0, 0, word, fontsize=fontsize, fontfamily="serif", alpha=0.0,
+        t = ax.text(0, 0, word, fontsize=fontsize, fontfamily="Liberation Serif", alpha=0.0,
                     transform=ax.transAxes, **style_map[st])
         bb = t.get_window_extent(renderer=renderer)
         t.remove()
@@ -90,7 +94,7 @@ def draw_styled_paragraph(ax, x_start, y_top, max_w, segments, line_h=0.145, fon
                 x += sp_w
             ax.text(
                 x, y, word,
-                fontsize=fontsize, fontfamily="serif",
+                fontsize=fontsize, fontfamily="Liberation Serif",
                 ha="left", va="baseline",
                 transform=ax.transAxes, zorder=4,
                 **style_map[st],
@@ -226,8 +230,8 @@ def main():
     ]
 
     plt.rcParams.update({
-        "font.family": "serif",
-        "font.serif": ["Liberation Serif", "Times New Roman", "DejaVu Serif"],
+        "font.family": "Liberation Serif",
+        "font.serif": ["Liberation Serif", "Times New Roman"],
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
     })
