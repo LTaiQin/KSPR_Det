@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/Python-3.9-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.9">
   <img src="https://img.shields.io/badge/PyTorch-1.12.1-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 1.12.1">
   <a href="https://huggingface.co/datasets/LTaiQin/ZSFooD_vlm_des"><img src="https://img.shields.io/badge/HF_Dataset-ZSFooD2_VLM_Features-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="HF Dataset"></a>
-  <a href="https://huggingface.co/LTaiQin/DPDN-Det"><img src="https://img.shields.io/badge/HF_Checkpoints-Detector_Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="HF Checkpoints"></a>
+  <a href="https://huggingface.co/TaiQin/KSPR-Det"><img src="https://img.shields.io/badge/HF_Checkpoints-Detector_Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="HF Checkpoints"></a>
 </p>
 
 <p>
@@ -94,17 +94,17 @@ Under a shared frozen CLIP ViT-B/32 RKD detector across all **4,836 `val2017` im
 ## Model Zoo: Results, Prototypes (.npy) & Weights (.pth)
 
 - All **29 `.npy` prototype matrices** (`10.51 MB` total) are hosted directly in [`weights/prototypes/`](weights/prototypes/) and can be passed directly to `MODEL.ROI_BOX_HEAD.ZEROSHOT_WEIGHT_PATH`.
-- Detector checkpoints (`.pth`, `295–369 MB` each) exceed GitHub's 100 MB Git file limit; live checkpoints use implicit clickable `[Weights]` links below (the ZSFooD peak checkpoint on [Hugging Face](https://huggingface.co/LTaiQin/DPDN-Det) and the zero-retraining OV-COCO RKD backbone from upstream Object-Centric OVD; remaining 5 core checkpoints marked `Pending` until cloud/release upload completes).
+- All core detector checkpoints (`.pth`, `295–369 MB` each) are hosted on [Hugging Face (`TaiQin/KSPR-Det`)](https://huggingface.co/TaiQin/KSPR-Det) (and upstream Object-Centric OVD for zero-retraining OV-COCO) and linked below via implicit clickable `[Weights]` links.
 
 | Ref | Benchmark & Setting | Result (AP50 N / B / All) | Prototype (.npy) | Checkpoint |
 |:--|:--|:--:|:--|:--:|
-| `Table 1/5` | **ZSFooD — KSPR-Det + CFCR (ours)** | **`29.13 / 88.87 / 75.11`** | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | [Weights](https://huggingface.co/LTaiQin/DPDN-Det/resolve/main/model_best.pth) |
-| `Table 4/5` | ZSFooD — KSPR (offline only) | `21.72 / 90.52 / 74.67` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | Pending |
-| `Table 1/6` | **UEC FOOD 256 — KSPR-Det + CFCR (ours)** | **`30.67 / 23.41 / 26.02`** | [`uec256_kspr_iter12.npy`](weights/prototypes/uecfood256/uec256_kspr_iter12.npy) | Pending |
+| `Table 1/5` | **ZSFooD — KSPR-Det + CFCR (ours)** | **`29.13 / 88.87 / 75.11`** | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | [Weights](https://huggingface.co/TaiQin/KSPR-Det/resolve/main/zsfood_kspr_det_cfcr.pth) |
+| `Table 4/5` | ZSFooD — KSPR (offline only) | `21.72 / 90.52 / 74.67` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | [Weights](https://huggingface.co/TaiQin/KSPR-Det/resolve/main/zsfood_kspr_offline.pth) |
+| `Table 1/6` | **UEC FOOD 256 — KSPR-Det + CFCR (ours)** | **`30.67 / 23.41 / 26.02`** | [`uec256_kspr_iter12.npy`](weights/prototypes/uecfood256/uec256_kspr_iter12.npy) | [Weights](https://huggingface.co/TaiQin/KSPR-Det/resolve/main/uecfood256_kspr_det_cfcr.pth) |
 | `Table 7/8` | **OV-COCO — Full General KSPR (zero retraining)** | **`26.49 / 54.45 / 47.14`** | [`coco80_full_general_kspr.npy`](weights/prototypes/ovcoco/coco80_full_general_kspr.npy) | [Weights](https://github.com/hanoonaR/object-centric-ovd/releases/download/v1.0/coco_ovd_rkd.pth) |
-| `Table S7` | ZSFooD — CLIFF + KSPR transfer | `17.54 / 88.91 / 72.47` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | Pending |
-| `Table S12` | Stanford Dogs — KSPR | `47.57 / 58.33 / 55.64` | [`stanford_dogs_kspr_iter6.npy`](weights/prototypes/fine_grained_domains/stanford_dogs_kspr_iter6.npy) | Pending |
-| `Table S12` | Stanford Cars — KSPR | `22.86 / 70.08 / 58.04` | [`stanford_cars_kspr_iter6.npy`](weights/prototypes/fine_grained_domains/stanford_cars_kspr_iter6.npy) | Pending |
+| `Table S7` | ZSFooD — CLIFF + KSPR transfer | `17.54 / 88.91 / 72.47` | [`zsfood_kspr_qwen25vl72b.npy`](weights/prototypes/zsfood/zsfood_kspr_qwen25vl72b.npy) | [Weights](https://huggingface.co/TaiQin/KSPR-Det/resolve/main/zsfood_cliff_kspr.pth) |
+| `Table S12` | Stanford Dogs — KSPR | `47.57 / 58.33 / 55.64` | [`stanford_dogs_kspr_iter6.npy`](weights/prototypes/fine_grained_domains/stanford_dogs_kspr_iter6.npy) | [Weights](https://huggingface.co/TaiQin/KSPR-Det/resolve/main/stanford_dogs_kspr.pth) |
+| `Table S12` | Stanford Cars — KSPR | `22.86 / 70.08 / 58.04` | [`stanford_cars_kspr_iter6.npy`](weights/prototypes/fine_grained_domains/stanford_cars_kspr_iter6.npy) | [Weights](https://huggingface.co/TaiQin/KSPR-Det/resolve/main/stanford_cars_kspr.pth) |
 | `Table S12` | CUB-200-2011 — KSPR Prototype | `67.86%` Novel Top-1 | [`cub200_kspr_iter16.npy`](weights/prototypes/fine_grained_domains/cub200_kspr_iter16.npy) | — (frozen CLIP) |
 
 > Additional baseline, ablation, and 11-LVLM sensitivity (Table S11) prototype caches are also included under [`weights/prototypes/`](weights/prototypes/) (29 `.npy` files total).
