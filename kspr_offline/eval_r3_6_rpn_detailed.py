@@ -23,7 +23,8 @@ import torch
 from torch.cuda.amp import autocast
 from tqdm import tqdm
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from detectron2.config import get_cfg
 from detectron2.data import DatasetCatalog, MetadataCatalog, build_detection_test_loader
 from detectron2.data import detection_utils as d2_utils
@@ -111,7 +112,7 @@ def eval_rpn_for_dataset(
     register_dataset(ds_name, va_json_path, img_root)
     cfg = get_cfg()
     add_ovd_config(cfg)
-    cfg.merge_from_file("/22liushoulong/first_paper/KSPR_Det/configs/coco/Base-OVD-RCNN-C4.yaml")
+    cfg.merge_from_file("configs/coco/Base-OVD-RCNN-C4.yaml")
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = num_classes
     cfg.MODEL.RPN.POST_NMS_TOPK_TEST = 300
     cfg.MODEL.ROI_BOX_HEAD.WEIGHT_TRANSFER = weight_transfer
@@ -272,10 +273,10 @@ def eval_zsfood_failure_decomposition(gt_by_img, max_iou300_by_img, det_json_pat
 
 
 def main():
-    out_path = Path("/22liushoulong/first_paper/docs/revision/r3_6_rpn_detailed_results.json")
+    out_path = Path("results/r3_6_rpn_detailed_results.json")
 
     # 1. ZSFooD
-    zs_root = Path("/22liushoulong/datasets/ZSFooD2")
+    zs_root = Path("datasets/ZSFooD2")
     tr_zs = json.loads((zs_root / "annotations" / "instances_train2017_base.json").read_text())
     va_zs = json.loads((zs_root / "annotations" / "instances_val2017_all.json").read_text())
     seen_zs = {a["category_id"] for a in tr_zs["annotations"]}
@@ -290,16 +291,16 @@ def main():
         ds_name="zsfood_r3_6_detailed",
         va_json_path=str(zs_root / "annotations" / "instances_val2017_all.json"),
         img_root=str(zs_root / "val2017"),
-        ckpt_path="/22liushoulong/projects3-food-baselines2/ovfooD/output/coco_ovd_RKD_PIS_WT/model_final.pth",
+        ckpt_path="checkpoints/model_final.pth",
         num_classes=228,
-        zs_weight_path="/22liushoulong/projects3-food-baselines2/ovfoodD_simple/datasets/zeroshot_weights/coco_clip_a+photo+cname_o.npy",
+        zs_weight_path="datasets/zeroshot_weights/coco_clip_a+photo+cname_o.npy",
         weight_transfer=True,
         gt_by_img=gt_zs,
     )
 
     # 2. UECFOOD256
-    uec_root = Path("/22liushoulong/datasets/uecfood256")
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/uecfood_kspr_probe")
+    uec_root = Path("datasets/uecfood256")
+    probe_dir = Path("output/uecfood_kspr_probe")
     meta_uec = json.loads((probe_dir / "meta.json").read_text())
     cats_uec = meta_uec["categories"]
     n_idx_uec = set(meta_uec["novel_indices"])
@@ -316,7 +317,7 @@ def main():
         ds_name="uecfood256_r3_6_detailed",
         va_json_path=str(uec_root / "annotations" / "instances_val2017.json"),
         img_root=str(uec_root / "val2017"),
-        ckpt_path="/22liushoulong/projects3-food-baselines2/N_CLIFF_UEC/output/cliff/stage1/model_0024999.pth",
+        ckpt_path="checkpoints/model_0024999.pth",
         num_classes=256,
         zs_weight_path=str(probe_dir / "atlas_results" / "uec256_photo_baseline.npy"),
         weight_transfer=False,
@@ -336,13 +337,13 @@ def main():
     decomp_origin = eval_zsfood_failure_decomposition(
         gt_zs,
         zs_max_iou300,
-        "/22liushoulong/first-paper-codes/ovfoodD_simple_origin_prompt_cfcr/output/coco_ovd_PIS_origin_cfcr/inference_coco_generalized_zeroshot_val/coco_instances_results.json",
+        "output/origin_cfcr/coco_ovd_PIS_origin_cfcr/inference_coco_generalized_zeroshot_val/coco_instances_results.json",
         "Class-Name (origin_prompt_cfcr)",
     )
     decomp_kspr = eval_zsfood_failure_decomposition(
         gt_zs,
         zs_max_iou300,
-        "/22liushoulong/first-paper-codes/ovfoodD_simple_VLM_nameprompt_cfcr/output/coco_ovd_PIS_vlm_name_prompt_cfcr/inference_coco_generalized_zeroshot_val/coco_instances_results.json",
+        "output/kspr_cfcr/coco_ovd_PIS_vlm_name_prompt_cfcr/inference_coco_generalized_zeroshot_val/coco_instances_results.json",
         "KSPR (vlm_name_prompt_cfcr)",
     )
 

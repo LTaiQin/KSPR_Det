@@ -8,9 +8,9 @@ from tqdm import tqdm
 
 # --- 1. 配置路径和参数 ---
 # 请根据您的实际环境修改这些路径
-annotation_file = "/22liushoulong/datasets/ZSFooD2/annotations/instances_train2017.json"
-image_directory = "/22liushoulong/datasets/ZSFooD2/train2017/"
-output_directory = "/22liushoulong/datasets/ZSFooD2/gt_classagnostic_distilfeats/"
+annotation_file = "datasets/ZSFooD2/annotations/instances_train2017.json"
+image_directory = "datasets/ZSFooD2/train2017/"
+output_directory = "datasets/ZSFooD2/gt_classagnostic_distilfeats/"
 
 # --- 2. 初始化模型 ---
 # 自动选择设备（如果可用，则使用CUDA，否则使用CPU）

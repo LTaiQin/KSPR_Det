@@ -8,7 +8,7 @@ import os
 
 # --- 配置区域 ---
 CONFIG = {
-    "descriptions_json_path": "/22liushoulong/projects3/ovfoodD_simple/preprocessing/descriptions_sentences_by_eval_new_cleaned.json",
+    "descriptions_json_path": "datasets/descriptions/descriptions_sentences_by_eval_new_cleaned.json",
     "output_path": "./diff_embeddings.pt",  # 这是您要生成的目标文件
     "clip_model_name": "ViT-B/32",
     "batch_size": 256  # 批量编码以节省显存

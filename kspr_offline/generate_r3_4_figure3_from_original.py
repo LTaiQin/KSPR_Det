@@ -2,8 +2,8 @@
 """
 Revised Figure 3 (R3-4): Qualitative comparison on ZSFooD built directly from the
 original local plotting code:
-  /22liushoulong/first-paper-codes/ovfoodD_simple_VLM_nameprompt_cfcr/paper/draw_boxes.py
-  /22liushoulong/first-paper-codes/ovfoodD_simple_VLM_nameprompt_cfcr/paper/stitch_results.py
+  tools/draw_boxes.py
+  tools/stitch_results.py
 
 Upgrades for Reviewer 3 #4 while preserving the exact original 5 tray scenes,
 real model prediction JSONs, and semi-transparent green/red overlay aesthetic:
@@ -33,29 +33,29 @@ from PIL import Image
 
 MODEL_CONFIGS = [
     (
-        "/22liushoulong/first-paper-codes/ovfoodD_simple_origin_prompt_cfcr/output/"
+        "output/origin_cfcr/"
         "coco_ovd_PIS_origin_cfcr/inference_coco_generalized_zeroshot_val/coco_instances_results.json",
         "Class-Name",
     ),
     (
-        "/22liushoulong/first-paper-codes/ovfoodD_simple_LLM_cfcr/output/"
+        "output/llm_cfcr/"
         "coco_ovd_PIS_LLM_cfcr/inference_coco_generalized_zeroshot_val/coco_instances_results.json",
         "LLM Prompt",
     ),
     (
-        "/22liushoulong/first-paper-codes/ovfoodD_simple_vlm_prompt_cfcr/output/"
+        "output/vlm_cfcr/"
         "coco_ovd_PIS_vlm_prompt_cfcr/inference_coco_generalized_zeroshot_val/coco_instances_results.json",
         "LVLM Prompt",
     ),
     (
-        "/22liushoulong/first-paper-codes/ovfoodD_simple_VLM_nameprompt_cfcr/output/"
+        "output/kspr_cfcr/"
         "coco_ovd_PIS_vlm_name_prompt_cfcr/inference_coco_generalized_zeroshot_val/coco_instances_results.json",
         "KSPR (Ours)",
     ),
 ]
 
-GT_ANNOTATION_FILE = "/22liushoulong/datasets/ZSFooD2/annotations/instances_val2017.json"
-IMAGE_DIRECTORY = "/22liushoulong/datasets/ZSFooD2/val2017/"
+GT_ANNOTATION_FILE = "datasets/ZSFooD2/annotations/instances_val2017.json"
+IMAGE_DIRECTORY = "datasets/ZSFooD2/val2017/"
 
 TARGET_IMAGES = [
     "3_0_19__20201015_180435.jpg",
@@ -87,7 +87,7 @@ SEEN_COLOR = "#1E9E35"
 UNSEEN_COLOR = "#E02424"
 WRONG_BORDER_COLOR = "#FFD400"   # high-contrast gold dashed outline + dark pill border for errors
 
-OUT_DIR = Path("/22liushoulong/first_paper/docs/revision/figures")
+OUT_DIR = Path("output/figures")
 OUT_PDF = OUT_DIR / "Fig_R3_4_Figure3_Redrawn_With_GT.pdf"
 OUT_PNG = OUT_DIR / "Fig_R3_4_Figure3_Redrawn_With_GT.png"
 

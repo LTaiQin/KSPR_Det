@@ -58,10 +58,10 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--domain", default="food", help=f"Domain name (presets: {', '.join(DOMAIN_SLOT_PRESETS)}).")
     p.add_argument("--slots", type=str, default=None, help="Comma-separated custom ordered slots (overrides domain preset).")
 
-    # Model & API (no old default hardcoded; pass via flags or KSPR_BASE_URL / KSPR_MODEL env vars)
+    # Model & API (defaults to Aliyun DashScope + qwen2.5-vl-72b-instruct; overridable via flags or env vars)
     p.add_argument("--env-file", type=Path, default=None, help="Optional .env file (e.g. containing DASHSCOPE_API_KEY).")
-    p.add_argument("--base-url", default="", help="OpenAI-compatible endpoint URL (or set KSPR_BASE_URL / OPENAI_BASE_URL).")
-    p.add_argument("--model", default="", help="Frozen LVLM model identifier (or set KSPR_MODEL / OPENAI_MODEL).")
+    p.add_argument("--base-url", default="", help="OpenAI-compatible endpoint URL (default: Aliyun DashScope, or KSPR_BASE_URL / OPENAI_BASE_URL).")
+    p.add_argument("--model", default="", help="Frozen LVLM model identifier (default: qwen2.5-vl-72b-instruct, or KSPR_MODEL / OPENAI_MODEL).")
     p.add_argument("--vision-model", default="", help="Optional separate vision model for Stages 2 & 6 (defaults to --model).")
     p.add_argument("--no-json-mode", action="store_true", help="Disable OpenAI response_format={'type': 'json_object'}.")
     p.add_argument("--enable-thinking", action="store_true", help="Allow hidden thinking/CoT tokens (disabled by default to save 50-70% tokens).")
@@ -131,8 +131,8 @@ def main(argv: Optional[List[str]] = None) -> None:
     )
 
     cfg = KSPRConfig(
-        base_url=args.base_url,
-        model=args.model,
+        base_url=args.base_url or os.environ.get("KSPR_BASE_URL", "") or os.environ.get("OPENAI_BASE_URL", "") or KSPRConfig.base_url,
+        model=args.model or os.environ.get("KSPR_MODEL", "") or os.environ.get("OPENAI_MODEL", "") or KSPRConfig.model,
         vision_model=args.vision_model,
         json_mode=not args.no_json_mode,
         disable_thinking=not args.enable_thinking,

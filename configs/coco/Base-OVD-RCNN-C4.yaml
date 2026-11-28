@@ -13,9 +13,9 @@ MODEL:
     USE_SIGMOID_CE: True
     USE_ZEROSHOT_CLS: True
     # ZEROSHOT_WEIGHT_PATH: 'datasets/zeroshot_weights/coco_clip_a+photo+cname_o.npy'
-    ZEROSHOT_WEIGHT_PATH: "/22liushoulong/projects4/ovfoodD_simple_VLM_nameprompt/datasets/zeroshot_weights/coco_clip_a+photo+cname.npy"
+    ZEROSHOT_WEIGHT_PATH: "datasets/zeroshot_weights/coco_clip_a+photo+cname.npy"
     IGNORE_ZERO_CATS: True
-    CAT_FREQ_PATH: '/22liushoulong/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2_oriorder_cat_info.json' # change to your path
+    CAT_FREQ_PATH: 'datasets/ZSFooD2/zero-shot/instances_train2017_seen_2_oriorder_cat_info.json' # change to your path
 DATASETS:
   TRAIN: ("coco_zeroshot_train_oriorder",)
   TEST: ("coco_generalized_zeroshot_val",)

@@ -28,7 +28,7 @@ import torch
 import torch.nn.functional as F
 from tqdm import tqdm
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from detectron2.config import get_cfg
 from detectron2.data import DatasetCatalog, MetadataCatalog, build_detection_test_loader
@@ -129,17 +129,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--ckpt-path",
-        default="/22liushoulong/projects-zsfood-baselines/Detic-zsfood/Detic/models/Detic_OVCOCO_CLIP_R50_1x_max-size_caption.pth",
+        default="checkpoints/Detic_OVCOCO_CLIP_R50_1x_max-size_caption.pth",
     )
     ap.add_argument(
         "--out-dir",
         type=Path,
-        default=Path("/22liushoulong/first_paper/KSPR_Det/output/ovcoco_det_eval"),
+        default=Path("output/ovcoco_det_eval"),
     )
     args = ap.parse_args()
 
-    coco_root = Path("/22liushoulong/datasets/coco_real")
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe")
+    coco_root = Path("datasets/coco_real")
+    probe_dir = Path("output/coco_clip_probe")
     out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -161,7 +161,7 @@ def main() -> None:
 
     cfg = get_cfg()
     add_ovd_config(cfg)
-    cfg.merge_from_file("/22liushoulong/first_paper/KSPR_Det/configs/coco/Base-OVD-RCNN-C4.yaml")
+    cfg.merge_from_file("configs/coco/Base-OVD-RCNN-C4.yaml")
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = 80
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.02
     cfg.MODEL.ROI_BOX_HEAD.ZEROSHOT_WEIGHT_PATH = str(probe_dir / "coco80_photo_baseline.npy")

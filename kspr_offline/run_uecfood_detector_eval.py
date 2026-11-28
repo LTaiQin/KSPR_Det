@@ -25,7 +25,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import autocast
 from tqdm import tqdm
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from detectron2.config import get_cfg
 from detectron2.data import DatasetCatalog, DatasetMapper, MetadataCatalog, build_detection_test_loader
 from detectron2.data import detection_utils as d2_utils
@@ -77,12 +78,12 @@ def register_uecfood_val(uec_root: Path) -> str:
 
 
 def main():
-    uec_root = Path("/22liushoulong/datasets/uecfood256")
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/uecfood_kspr_probe")
+    uec_root = Path("datasets/uecfood256")
+    probe_dir = Path("output/uecfood_kspr_probe")
     atlas_dir = probe_dir / "atlas_results"
     out_dir = probe_dir / "det_eval"
     out_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_path = "/22liushoulong/projects3-food-baselines2/N_CLIFF_UEC/output/cliff/stage1/model_0024999.pth"
+    ckpt_path = "checkpoints/model_0024999.pth"
 
     meta = json.loads((probe_dir / "meta.json").read_text())
     cats = meta["categories"]
@@ -105,7 +106,7 @@ def main():
     ds_name = register_uecfood_val(uec_root)
     cfg = get_cfg()
     add_ovd_config(cfg)
-    cfg.merge_from_file("/22liushoulong/first_paper/KSPR_Det/configs/coco/Base-OVD-RCNN-C4.yaml")
+    cfg.merge_from_file("configs/coco/Base-OVD-RCNN-C4.yaml")
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = 256
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.02
     cfg.MODEL.ROI_BOX_HEAD.ZEROSHOT_WEIGHT_PATH = str(atlas_dir / "uec256_photo_baseline.npy")

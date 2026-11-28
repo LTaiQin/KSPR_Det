@@ -75,8 +75,8 @@ def extract_crops(coco_json: Path, img_dir: Path, model, preprocess, device: str
 
 def main():
     t0 = time.time()
-    cub_root = Path("/22liushoulong/datasets/CUB_200_2011_COCO_Style")
-    out_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/cub_kspr_probe")
+    cub_root = Path("datasets/CUB_200_2011_COCO_Style")
+    out_dir = Path("output/cub_kspr_probe")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tr_json = cub_root / "zero-shot" / "instances_train2017_seen_2_oriorder.json"

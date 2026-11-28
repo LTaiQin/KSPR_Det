@@ -23,7 +23,7 @@ def _get_metadata(cat):
         "thing_dataset_id_to_contiguous_id": thing_dataset_id_to_contiguous_id,
         "thing_classes": thing_classes}
 
-_root = '/22liushoulong/datasets/' # change to your path
+_root = 'datasets/' # change to your path
 
 _PREDEFINED_SPLITS_COCO = {
     "coco_zeroshot_train": ("ZSFooD2/train2017", "ZSFooD2/zero-shot/instances_train2017_seen_2.json", 'seen'),

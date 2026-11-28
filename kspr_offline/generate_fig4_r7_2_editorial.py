@@ -99,9 +99,9 @@ def draw_styled_paragraph(ax, x_start, y_top, max_w, segments, line_h=0.145, fon
 
 
 def main():
-    uec_root = Path("/22liushoulong/datasets/uecfood256")
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/uecfood_kspr_probe")
-    fig_dir = Path("/22liushoulong/first_paper/docs/revision/figures")
+    uec_root = Path("datasets/uecfood256")
+    probe_dir = Path("output/uecfood_kspr_probe")
+    fig_dir = Path("output/figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     va_json = json.loads((uec_root / "annotations" / "instances_val2017.json").read_text())

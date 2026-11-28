@@ -306,8 +306,8 @@ def has_cross_class_collision(phrase: str, target_cls: str, all_names: List[str]
 
 
 def main() -> None:
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe")
-    out_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_general_kspr_atlas")
+    probe_dir = Path("output/coco_clip_probe")
+    out_dir = Path("output/coco_general_kspr_atlas")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     meta = json.loads((probe_dir / "ov_coco_meta.json").read_text(encoding="utf-8"))
@@ -319,7 +319,7 @@ def main() -> None:
     novel_names = [names_65[i] for i in n_idx]
 
     ori_cats = sorted(
-        json.loads(Path("/22liushoulong/datasets/coco_real/zero-shot/instances_val2017_all_2_oriorder.json").read_text())["categories"],
+        json.loads(Path("datasets/coco_real/zero-shot/instances_val2017_all_2_oriorder.json").read_text())["categories"],
         key=lambda x: x["id"],
     )
     names_80 = [c["name"] for c in ori_cats]

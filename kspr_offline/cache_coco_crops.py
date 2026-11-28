@@ -125,8 +125,8 @@ def encode_split_crops(
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--coco-root", type=Path, default=Path("/22liushoulong/datasets/coco_real"))
-    p.add_argument("--out-dir", type=Path, default=Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe"))
+    p.add_argument("--coco-root", type=Path, default=Path("datasets/coco_real"))
+    p.add_argument("--out-dir", type=Path, default=Path("output/coco_clip_probe"))
     p.add_argument("--clip-model", default="ViT-B/32")
     p.add_argument("--max-train-per-class", type=int, default=120)
     p.add_argument("--max-val-per-class", type=int, default=300)

@@ -1451,7 +1451,7 @@ def audit_collisions(all_names_80: List[str]) -> Tuple[int, List[str]]:
 
 
 def main() -> None:
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe")
+    probe_dir = Path("output/coco_clip_probe")
     meta = json.loads((probe_dir / "ov_coco_meta.json").read_text(encoding="utf-8"))
     cats_65 = meta["categories_65"]
     cat_names_65 = [c["name"] for c in cats_65]
@@ -1459,7 +1459,7 @@ def main() -> None:
     novel_indices = meta["novel_indices"]
 
     ori_cats = sorted(
-        json.loads(Path("/22liushoulong/datasets/coco_real/zero-shot/instances_val2017_all_2_oriorder.json").read_text())["categories"],
+        json.loads(Path("datasets/coco_real/zero-shot/instances_val2017_all_2_oriorder.json").read_text())["categories"],
         key=lambda x: x["id"],
     )
     ori_names_80 = [c["name"] for c in ori_cats]

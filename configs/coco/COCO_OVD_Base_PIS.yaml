@@ -1,10 +1,10 @@
 _BASE_: "Base-OVD-RCNN-C4.yaml"
 MODEL:
   META_ARCHITECTURE: "CustomRCNNMViT"
-  WEIGHTS: /22liushoulong/projects4/ovfoodD_simple_VLM_nameprompt_cfcr/output/coco_ovd_PIS_vlm_name_prompt_cfcr/model_0079999.pth
-  PIS_PROP_PATH: /22liushoulong/projects/object-centric-ovd/datasets/MAVL_proposals/coco_props/class_specific # change to your path
-  VLM_TRAIN_DES_PATH: /22liushoulong/datasets/ZSFooD2/new_ins_des_train/
-  VLM_EVAL_DES_PATH: /22liushoulong/datasets/ZSFooD2/new_ins_des_val/
+  WEIGHTS: ""  # path/to/checkpoint.pth
+  PIS_PROP_PATH: datasets/MAVL_proposals/coco_props/class_specific # change to your path
+  VLM_TRAIN_DES_PATH: datasets/ZSFooD2/new_ins_des_train/
+  VLM_EVAL_DES_PATH: datasets/ZSFooD2/new_ins_des_val/
   ROI_BOX_HEAD:
     WEIGHT_TRANSFER: False
     WS_NUM_PROPS: 32

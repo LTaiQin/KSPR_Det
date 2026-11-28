@@ -685,7 +685,7 @@ def verify_no_cross_class_collisions(all_names: List[str]) -> int:
 
 
 def main() -> None:
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe")
+    probe_dir = Path("output/coco_clip_probe")
     meta = json.loads((probe_dir / "ov_coco_meta.json").read_text(encoding="utf-8"))
     cats_65 = meta["categories_65"]
     cat_names_65 = [c["name"] for c in cats_65]
@@ -794,7 +794,7 @@ def main() -> None:
     np.save(probe_dir / "coco65_v2_fused.npy", proto_v2_fused)
 
     ori_cats = sorted(
-        json.loads(Path("/22liushoulong/datasets/coco_real/zero-shot/instances_val2017_all_2_oriorder.json").read_text())["categories"],
+        json.loads(Path("datasets/coco_real/zero-shot/instances_val2017_all_2_oriorder.json").read_text())["categories"],
         key=lambda x: x["id"],
     )
     ori_names = [c["name"] for c in ori_cats]

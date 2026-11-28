@@ -60,10 +60,10 @@ DOMAIN_SLOT_PRESETS: Dict[str, List[str]] = {
 class KSPRConfig:
     """Hyperparameters fixed in Table S1 of the KSPR-Det Supplementary Material."""
 
-    # Endpoint & generator (configured via CLI flags or KSPR_BASE_URL / KSPR_MODEL env vars)
-    base_url: str = ""
-    model: str = ""
-    vision_model: str = ""  # defaults to `model` when empty (e.g. qwen4-max supports both text & vision)
+    # Endpoint & generator (defaults to Aliyun DashScope + Qwen2.5-VL-72B-Instruct; overridable via CLI or env vars)
+    base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    model: str = "qwen2.5-vl-72b-instruct"
+    vision_model: str = ""  # defaults to `model` when empty (qwen2.5-vl-72b-instruct supports both text & vision)
     model_revision: str = "provider-managed"
     json_mode: bool = True  # pass response_format={"type": "json_object"} when supported
     disable_thinking: bool = True  # pass extra_body={"enable_thinking": False} to avoid hidden CoT token burn

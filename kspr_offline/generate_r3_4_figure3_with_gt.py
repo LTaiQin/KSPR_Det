@@ -99,9 +99,9 @@ def draw_panel(ax, img_np, boxes_info, show_gt=False):
 
 
 def main():
-    zs_root = Path("/22liushoulong/datasets/ZSFooD2")
-    eval_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/zsfood_r7_1_r3_6_eval")
-    fig_dir = Path("/22liushoulong/first_paper/docs/revision/figures")
+    zs_root = Path("datasets/ZSFooD2")
+    eval_dir = Path("output/zsfood_r7_1_r3_6_eval")
+    fig_dir = Path("output/figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     tr_data = json.loads((zs_root / "annotations" / "instances_train2017_base.json").read_text())

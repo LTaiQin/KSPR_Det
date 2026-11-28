@@ -38,9 +38,9 @@ def pretty_dish_name(raw: str) -> str:
 
 
 def main():
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/uecfood_kspr_probe")
+    probe_dir = Path("output/uecfood_kspr_probe")
     atlas_dir = probe_dir / "atlas_results"
-    fig_dir = Path("/22liushoulong/first_paper/docs/revision/figures")
+    fig_dir = Path("output/figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     meta = json.loads((probe_dir / "meta.json").read_text())

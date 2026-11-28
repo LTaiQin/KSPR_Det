@@ -68,8 +68,8 @@ def extract_crops(coco_json: Path, img_dir: Path, model, preprocess, device: str
 
 def cache_dataset(ds_dir_name: str, out_subdir: str, model, preprocess, device: str):
     t0 = time.time()
-    ds_root = Path("/22liushoulong/datasets") / ds_dir_name
-    out_dir = Path("/22liushoulong/first_paper/KSPR_Det/output") / out_subdir
+    ds_root = Path("datasets") / ds_dir_name
+    out_dir = Path("output") / out_subdir
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tr_json = ds_root / "zero-shot" / "instances_train2017_seen_2_oriorder.json"

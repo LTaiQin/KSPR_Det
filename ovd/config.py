@@ -76,11 +76,11 @@ def add_ovd_config(cfg):
     _C.MODEL.VLM_EVAL_DES_PATH = ''
 
     _C.MODEL.ROI_BOX_HEAD.CAR_NET = CN()
-    _C.MODEL.ROI_BOX_HEAD.CAR_NET.WEIGHT_PATH = "/22liushoulong/projects3/ovfoodD_simple/ovd/modeling/CAR-Net/car_net_best.pth"
+    _C.MODEL.ROI_BOX_HEAD.CAR_NET.WEIGHT_PATH = "ovd/modeling/CAR-Net/car_net_best.pth"
     _C.MODEL.ROI_BOX_HEAD.CAR_NET.ALPHA = 1
     _C.MODEL.ROI_BOX_HEAD.CAR_NET.CONFIDENCE_THRESH = [0.6, 0.95]
     # CAR-Net加载知识库所需的路径
-    _C.MODEL.ROI_BOX_HEAD.CAR_NET.COCO_ANN_PATH = "/22liushoulong/datasets/ZSFooD2/annotations/instances_val2017.json"
-    _C.MODEL.ROI_BOX_HEAD.CAR_NET.DESC_JSON_PATH = "/22liushoulong/projects3/ovfoodD_simple/preprocessing/descriptions_sentences_new_cleaned.json"
+    _C.MODEL.ROI_BOX_HEAD.CAR_NET.COCO_ANN_PATH = "datasets/ZSFooD2/annotations/instances_val2017.json"
+    _C.MODEL.ROI_BOX_HEAD.CAR_NET.DESC_JSON_PATH = "datasets/descriptions/descriptions_sentences_new_cleaned.json"
     # 推荐您将训练好的细粒度嵌入保存成文件，而不是在每次初始化时都用CLIP编码
-    _C.MODEL.ROI_BOX_HEAD.CAR_NET.DIFF_EMBED_PATH = "/22liushoulong/projects3/ovfoodD_simple/ovd/modeling/CAR-Net/diff_embeddings.pt"
+    _C.MODEL.ROI_BOX_HEAD.CAR_NET.DIFF_EMBED_PATH = "ovd/modeling/CAR-Net/diff_embeddings.pt"

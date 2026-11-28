@@ -13,11 +13,11 @@ from tqdm import tqdm
 # ==============================================================================
 CONFIG = {
     # --- 文件路径 ---
-    "coco_annotations_path": "/22liushoulong/datasets/ZSFooD2/annotations/instances_val2017.json",
-    "descriptions_json_path": "/22liushoulong/projects3/ovfoodD_simple/preprocessing/descriptions_sentences_by_eval_new_cleaned.json",
-    "base_embeddings_path": "/22liushoulong/projects3/ovfoodD_simple/datasets/zeroshot_weights/coco_clip_a+photo+cname.npy",
-    "image_features_dir": "/22liushoulong/projects3/OVFD/zsfood_opt_des_emb/image_embedding_cache",
-    "diff_embeddings_path": "/22liushoulong/projects3/ovfoodD_simple/ovd/modeling/CAR-Net/diff_embeddings.pt",
+    "coco_annotations_path": "datasets/ZSFooD2/annotations/instances_val2017.json",
+    "descriptions_json_path": "datasets/descriptions/descriptions_sentences_by_eval_new_cleaned.json",
+    "base_embeddings_path": "datasets/zeroshot_weights/coco_clip_a+photo+cname.npy",
+    "image_features_dir": "output/image_embedding_cache",
+    "diff_embeddings_path": "ovd/modeling/CAR-Net/diff_embeddings.pt",
 
     # --- 模型参数 ---
     "clip_model_name": "ViT-B/32",

@@ -4,12 +4,12 @@
 sys.platform                     linux
 Python                           3.9.21 (main, Dec 11 2024, 16:24:11) [GCC 11.2.0]
 numpy                            1.25.2
-detectron2                       0.6 @/22liushoulong/projects3/CLIFF/detectron2/detectron2
+detectron2                       0.6 @/workspace/projects3/CLIFF/detectron2/detectron2
 Compiler                         GCC 9.4
 CUDA compiler                    CUDA 11.8
 detectron2 arch flags            8.0
 DETECTRON2_ENV_MODULE            <not set>
-PyTorch                          1.10.1 @/22liushoulong/Anaconda3/envs/cliff/lib/python3.9/site-packages/torch
+PyTorch                          1.10.1 @/workspace/Anaconda3/envs/cliff/lib/python3.9/site-packages/torch
 PyTorch debug build              False
 torch._C._GLIBCXX_USE_CXX11_ABI  False
 GPU available                    Yes
@@ -17,7 +17,7 @@ GPU 0                            NVIDIA A800 80GB PCIe (arch=8.0)
 Driver version                   535.104.12
 CUDA_HOME                        /usr/local/cuda-11.8
 Pillow                           8.4.0
-torchvision                      0.11.2 @/22liushoulong/Anaconda3/envs/cliff/lib/python3.9/site-packages/torchvision
+torchvision                      0.11.2 @/workspace/Anaconda3/envs/cliff/lib/python3.9/site-packages/torchvision
 torchvision arch flags           3.5, 5.0, 6.0, 7.0, 7.5, 8.0, 8.6
 fvcore                           0.1.5.post20221221
 iopath                           0.1.9
@@ -40,7 +40,7 @@ PyTorch built with:
   - BUILD_TYPE=Release
   - CUDA_VERSION=11.3
   - CUDNN_VERSION=8.2.0
-  - CXX_COMPILER=/opt/rh/devtoolset-7/root/usr/bin/c++
+  - CXX_COMPILER=/opt/rh/devtoolset-7/workspace/usr/bin/c++
   - CXX_FLAGS= -Wno-deprecated -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DEDGE_PROFILER_USE_KINETO -O2 -fPIC -Wno-narrowing -Wall -Wextra -Werror=return-type -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-sign-compare -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-result -Wno-unused-local-typedefs -Wno-strict-overflow -Wno-strict-aliasing -Wno-error=deprecated-declarations -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=redundant-decls -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-stringop-overflow
   - LAPACK_INFO=mkl
   - PERF_WITH_AVX=1
@@ -65,9 +65,9 @@ _BASE_: "Base-OVD-RCNN-C4.yaml"
 MODEL:
   META_ARCHITECTURE: "CustomRCNNMViT"
   # WEIGHTS: detectron2://ImageNetPretrained/MSRA/R-50.pkl
-  PIS_PROP_PATH: /22liushoulong/projects/object-centric-ovd/datasets/MAVL_proposals/coco_props/class_specific # change to your path
-  VLM_TRAIN_DES_PATH: /22liushoulong/datasets/ZSFooD2/new_ins_des_train/
-  VLM_EVAL_DES_PATH: /22liushoulong/datasets/ZSFooD2/new_ins_des_val/
+  PIS_PROP_PATH: /workspace/projects/object-centric-ovd/datasets/MAVL_proposals/coco_props/class_specific # change to your path
+  VLM_TRAIN_DES_PATH: /workspace/datasets/ZSFooD2/new_ins_des_train/
+  VLM_EVAL_DES_PATH: /workspace/datasets/ZSFooD2/new_ins_des_val/
   ROI_BOX_HEAD:
     WEIGHT_TRANSFER: False
     WS_NUM_PROPS: 32
@@ -220,7 +220,7 @@ MODEL:
       OVERLAP_THRESH: 0.5
       STUFF_AREA_LIMIT: 4096
     INSTANCE_LOSS_WEIGHT: 1.0
-  PIS_PROP_PATH: /22liushoulong/projects/object-centric-ovd/datasets/MAVL_proposals/coco_props/class_specific
+  PIS_PROP_PATH: /workspace/projects/object-centric-ovd/datasets/MAVL_proposals/coco_props/class_specific
   PIXEL_MEAN:
   - 103.53
   - 116.28
@@ -308,14 +308,14 @@ MODEL:
     BBOX_REG_WEIGHTS: *id001
     CAR_NET:
       ALPHA: 1
-      COCO_ANN_PATH: /22liushoulong/datasets/ZSFooD2/annotations/instances_val2017.json
+      COCO_ANN_PATH: /workspace/datasets/ZSFooD2/annotations/instances_val2017.json
       CONFIDENCE_THRESH:
       - 0.6
       - 0.95
-      DESC_JSON_PATH: /22liushoulong/projects3/ovfoodD_simple/preprocessing/descriptions_sentences_new_cleaned.json
-      DIFF_EMBED_PATH: /22liushoulong/projects3/ovfoodD_simple/ovd/modeling/CAR-Net/diff_embeddings.pt
-      WEIGHT_PATH: /22liushoulong/projects3/ovfoodD_simple/ovd/modeling/CAR-Net/car_net_best.pth
-    CAT_FREQ_PATH: /22liushoulong/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2_oriorder_cat_info.json
+      DESC_JSON_PATH: /workspace/projects3/ovfoodD_simple/preprocessing/descriptions_sentences_new_cleaned.json
+      DIFF_EMBED_PATH: /workspace/projects3/ovfoodD_simple/ovd/modeling/CAR-Net/diff_embeddings.pt
+      WEIGHT_PATH: /workspace/projects3/ovfoodD_simple/ovd/modeling/CAR-Net/car_net_best.pth
+    CAT_FREQ_PATH: /workspace/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2_oriorder_cat_info.json
     CLS_AGNOSTIC_BBOX_REG: true
     CONV_DIM: 256
     FC_DIM: 1024
@@ -345,7 +345,7 @@ MODEL:
     WEIGHT_TRANSFER: false
     WS_NUM_PROPS: 32
     ZEROSHOT_WEIGHT_DIM: 512
-    ZEROSHOT_WEIGHT_PATH: /22liushoulong/projects4/ovfoodD_simple_VLM_nameprompt/datasets/zeroshot_weights/zsfood_clip_a+photo+cname.npy
+    ZEROSHOT_WEIGHT_PATH: /workspace/projects4/ovfoodD_simple_VLM_nameprompt/datasets/zeroshot_weights/zsfood_clip_a+photo+cname.npy
   ROI_HEADS:
     BATCH_SIZE_PER_IMAGE: 512
     IN_FEATURES:
@@ -430,8 +430,8 @@ MODEL:
     NUM_CLASSES: 54
   TEST_CLASSIFIERS: []
   TEST_NUM_CLASSES: []
-  VLM_EVAL_DES_PATH: /22liushoulong/datasets/ZSFooD2/new_ins_des_val/
-  VLM_TRAIN_DES_PATH: /22liushoulong/datasets/ZSFooD2/new_ins_des_train/
+  VLM_EVAL_DES_PATH: /workspace/datasets/ZSFooD2/new_ins_des_val/
+  VLM_TRAIN_DES_PATH: /workspace/datasets/ZSFooD2/new_ins_des_train/
   WEIGHTS: detectron2://ImageNetPretrained/MSRA/R-50.pkl
 OUTPUT_DIR: output/coco_ovd_PIS_classname_seed9
 SEED: 9
@@ -797,7 +797,7 @@ CustomRCNNMViT(
   )
 )
 [06/02 09:17:48] d2.checkpoint.detection_checkpoint INFO: [DetectionCheckpointer] Loading from detectron2://ImageNetPretrained/MSRA/R-50.pkl ...
-[06/02 09:17:48] fvcore.common.checkpoint INFO: [Checkpointer] Loading from /root/.torch/iopath_cache/detectron2/ImageNetPretrained/MSRA/R-50.pkl ...
+[06/02 09:17:48] fvcore.common.checkpoint INFO: [Checkpointer] Loading from /workspace/.torch/iopath_cache/detectron2/ImageNetPretrained/MSRA/R-50.pkl ...
 [06/02 09:17:48] d2.checkpoint.c2_model_loading INFO: Renaming Caffe2 weights ......
 [06/02 09:17:48] d2.checkpoint.c2_model_loading INFO: Following weights matched with submodule model - Total num: 54
 [06/02 09:17:48] fvcore.common.checkpoint WARNING: Some model parameters or buffers are not found in the checkpoint:
@@ -818,7 +818,7 @@ CustomRCNNMViT(
   [35mfc1000.{bias, weight}[0m
   [35mstem.conv1.bias[0m
 [06/02 09:17:48] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in training: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='range'), RandomFlip()]
-[06/02 09:17:49] d2.data.datasets.coco INFO: Loaded 10519 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2_oriorder.json
+[06/02 09:17:49] d2.data.datasets.coco INFO: Loaded 10519 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2_oriorder.json
 [06/02 09:17:49] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 09:17:49] d2.data.common INFO: Serializing 10519 elements to byte tensors and concatenating them all ...
 [06/02 09:17:49] d2.data.common INFO: Serialized dataset takes 5.21 MiB
@@ -1623,7 +1623,7 @@ CustomRCNNMViT(
 [06/02 11:16:04] d2.utils.events INFO:  eta: 7:32:39  iter: 14980  total_loss: 0.1448  cls_loss: 0.02786  box_reg_loss: 0.06486  loss_rpn_cls: 0.00503  loss_rpn_loc: 0.04705    time: 0.35785  last_time: 0.27881  data_time: 0.01226  last_data_time: 0.01155   lr: 0.02  max_mem: 9649M
 [06/02 11:16:10] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0014999.pth
 [06/02 11:16:11] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 11:16:11] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 11:16:11] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 11:16:12] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 11:16:12] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 11:16:12] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -2411,7 +2411,7 @@ Per-category bbox AP50:
 [06/02 12:14:19] d2.utils.events INFO:  eta: 6:51:36  iter: 19980  total_loss: 0.1295  cls_loss: 0.02812  box_reg_loss: 0.05839  loss_rpn_cls: 0.00463  loss_rpn_loc: 0.03836    time: 0.3534  last_time: 0.37708  data_time: 0.01236  last_data_time: 0.01701   lr: 0.02  max_mem: 9649M
 [06/02 12:14:26] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0019999.pth
 [06/02 12:14:26] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 12:14:27] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 12:14:27] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 12:14:27] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 12:14:27] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 12:14:27] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -3196,7 +3196,7 @@ Per-category bbox AP50:
 [06/02 13:12:38] d2.utils.events INFO:  eta: 7:29:26  iter: 24980  total_loss: 0.1385  cls_loss: 0.03235  box_reg_loss: 0.05808  loss_rpn_cls: 0.00434  loss_rpn_loc: 0.04373    time: 0.39236  last_time: 0.42171  data_time: 0.01412  last_data_time: 0.01422   lr: 0.02  max_mem: 9649M
 [06/02 13:12:45] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0024999.pth
 [06/02 13:12:45] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 13:12:45] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 13:12:45] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 13:12:46] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 13:12:46] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 13:12:46] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -3984,7 +3984,7 @@ Per-category bbox AP50:
 [06/02 14:11:12] d2.utils.events INFO:  eta: 5:50:39  iter: 29980  total_loss: 0.1224  cls_loss: 0.01916  box_reg_loss: 0.0554  loss_rpn_cls: 0.00246  loss_rpn_loc: 0.04538    time: 0.34135  last_time: 0.26788  data_time: 0.01271  last_data_time: 0.00897   lr: 0.02  max_mem: 9649M
 [06/02 14:11:19] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0029999.pth
 [06/02 14:11:20] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 14:11:20] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 14:11:20] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 14:11:20] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 14:11:20] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 14:11:21] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -4770,7 +4770,7 @@ Per-category bbox AP50:
 [06/02 15:09:21] d2.utils.events INFO:  eta: 5:46:16  iter: 34980  total_loss: 0.1288  cls_loss: 0.02921  box_reg_loss: 0.05424  loss_rpn_cls: 0.00507  loss_rpn_loc: 0.04028    time: 0.36807  last_time: 0.42656  data_time: 0.01366  last_data_time: 0.01535   lr: 0.02  max_mem: 9649M
 [06/02 15:09:28] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0034999.pth
 [06/02 15:09:28] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 15:09:28] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 15:09:28] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 15:09:29] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 15:09:29] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 15:09:29] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -5558,7 +5558,7 @@ Per-category bbox AP50:
 [06/02 16:07:43] d2.utils.events INFO:  eta: 5:01:58  iter: 39980  total_loss: 0.1345  cls_loss: 0.02763  box_reg_loss: 0.05934  loss_rpn_cls: 0.00582  loss_rpn_loc: 0.04171    time: 0.35603  last_time: 0.28154  data_time: 0.01312  last_data_time: 0.00992   lr: 0.02  max_mem: 9649M
 [06/02 16:07:49] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0039999.pth
 [06/02 16:07:50] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 16:07:50] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 16:07:50] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 16:07:50] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 16:07:50] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 16:07:50] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -6344,7 +6344,7 @@ Per-category bbox AP50:
 [06/02 17:06:09] d2.engine.train_loop WARNING: Slow batch at iter 44980; training continued.
 [06/02 17:06:16] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0044999.pth
 [06/02 17:06:17] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 17:06:17] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 17:06:17] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 17:06:17] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 17:06:17] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 17:06:17] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -7129,7 +7129,7 @@ Per-category bbox AP50:
 [06/02 18:04:38] d2.utils.events INFO:  eta: 4:26:36  iter: 49980  total_loss: 0.1298  cls_loss: 0.02374  box_reg_loss: 0.05677  loss_rpn_cls: 0.00452  loss_rpn_loc: 0.04477    time: 0.38092  last_time: 0.42747  data_time: 0.01648  last_data_time: 0.01163   lr: 0.02  max_mem: 9649M
 [06/02 18:04:45] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0049999.pth
 [06/02 18:04:45] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 18:04:45] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 18:04:45] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 18:04:46] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 18:04:46] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 18:04:46] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -7916,7 +7916,7 @@ Per-category bbox AP50:
 [06/02 19:02:49] d2.utils.events INFO:  eta: 3:22:10  iter: 54980  total_loss: 0.1157  cls_loss: 0.02073  box_reg_loss: 0.0529  loss_rpn_cls: 0.00282  loss_rpn_loc: 0.03925    time: 0.33994  last_time: 0.30097  data_time: 0.01272  last_data_time: 0.01043   lr: 0.02  max_mem: 9649M
 [06/02 19:02:56] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0054999.pth
 [06/02 19:02:56] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 19:02:57] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 19:02:57] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 19:02:57] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 19:02:57] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 19:02:57] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -8704,7 +8704,7 @@ Per-category bbox AP50:
 [06/02 20:01:02] d2.utils.events INFO:  eta: 3:07:13  iter: 59980  total_loss: 0.1466  cls_loss: 0.03773  box_reg_loss: 0.0632  loss_rpn_cls: 0.00325  loss_rpn_loc: 0.04242    time: 0.37353  last_time: 0.37475  data_time: 0.01285  last_data_time: 0.01108   lr: 0.02  max_mem: 9649M
 [06/02 20:01:10] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0059999.pth
 [06/02 20:01:10] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 20:01:10] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 20:01:10] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 20:01:11] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 20:01:11] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 20:01:11] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -9491,7 +9491,7 @@ Per-category bbox AP50:
 [06/02 20:59:21] d2.utils.events INFO:  eta: 2:35:40  iter: 64980  total_loss: 0.08766  cls_loss: 0.01619  box_reg_loss: 0.0409  loss_rpn_cls: 0.00098  loss_rpn_loc: 0.02959    time: 0.37566  last_time: 0.34661  data_time: 0.01376  last_data_time: 0.01429   lr: 0.002  max_mem: 9649M
 [06/02 20:59:28] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0064999.pth
 [06/02 20:59:29] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 20:59:29] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 20:59:29] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 20:59:29] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 20:59:29] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 20:59:29] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -10261,7 +10261,7 @@ Per-category bbox AP50:
 [06/02 21:57:34] d2.utils.events INFO:  eta: 2:07:08  iter: 69980  total_loss: 0.08416  cls_loss: 0.01488  box_reg_loss: 0.04473  loss_rpn_cls: 0.00066  loss_rpn_loc: 0.02389    time: 0.36584  last_time: 0.27284  data_time: 0.01328  last_data_time: 0.01189   lr: 0.002  max_mem: 9649M
 [06/02 21:57:42] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0069999.pth
 [06/02 21:57:42] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 21:57:42] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 21:57:42] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 21:57:42] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 21:57:42] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 21:57:42] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -11035,7 +11035,7 @@ Per-category bbox AP50:
 [06/02 22:56:06] d2.utils.events INFO:  eta: 1:33:34  iter: 74980  total_loss: 0.08015  cls_loss: 0.015  box_reg_loss: 0.03842  loss_rpn_cls: 0.00079  loss_rpn_loc: 0.02594    time: 0.37566  last_time: 0.34328  data_time: 0.01485  last_data_time: 0.01571   lr: 0.002  max_mem: 9649M
 [06/02 22:56:14] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0074999.pth
 [06/02 22:56:14] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 22:56:14] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 22:56:14] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 22:56:14] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 22:56:14] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 22:56:14] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -11808,7 +11808,7 @@ Per-category bbox AP50:
 [06/02 23:54:42] d2.utils.events INFO:  eta: 1:01:56  iter: 79980  total_loss: 0.06403  cls_loss: 0.01014  box_reg_loss: 0.03241  loss_rpn_cls: 0.00077  loss_rpn_loc: 0.02071    time: 0.362  last_time: 0.2782  data_time: 0.01328  last_data_time: 0.00945   lr: 0.002  max_mem: 9649M
 [06/02 23:54:49] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0079999.pth
 [06/02 23:54:49] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/02 23:54:50] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/02 23:54:50] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/02 23:54:50] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/02 23:54:50] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/02 23:54:50] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -12582,7 +12582,7 @@ Per-category bbox AP50:
 [06/03 00:53:26] d2.utils.events INFO:  eta: 0:29:50  iter: 84980  total_loss: 0.06285  cls_loss: 0.01013  box_reg_loss: 0.03298  loss_rpn_cls: 0.00059  loss_rpn_loc: 0.01915    time: 0.35259  last_time: 0.28691  data_time: 0.01325  last_data_time: 0.01294   lr: 0.0002  max_mem: 9649M
 [06/03 00:53:32] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_0084999.pth
 [06/03 00:53:33] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/03 00:53:33] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/03 00:53:33] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/03 00:53:34] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/03 00:53:34] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/03 00:53:34] d2.data.common INFO: Serialized dataset takes 4.82 MiB
@@ -13360,7 +13360,7 @@ Per-category bbox AP50:
 [06/03 01:52:26] fvcore.common.checkpoint INFO: Saving checkpoint to output/coco_ovd_PIS_classname_seed9/model_final.pth
 [06/03 01:52:26] detectron2 INFO: Total training time: 16:34:38
 [06/03 01:52:27] d2.data.dataset_mapper INFO: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(800, 800), max_size=1333, sample_style='choice')]
-[06/03 01:52:27] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
+[06/03 01:52:27] d2.data.datasets.coco INFO: Loaded 10084 images in COCO format from /workspace/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json
 [06/03 01:52:27] d2.data.common INFO: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
 [06/03 01:52:27] d2.data.common INFO: Serializing 10084 elements to byte tensors and concatenating them all ...
 [06/03 01:52:27] d2.data.common INFO: Serialized dataset takes 4.82 MiB

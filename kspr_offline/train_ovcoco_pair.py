@@ -32,7 +32,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import GradScaler, autocast
 from tqdm import tqdm
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from detectron2.config import get_cfg
 from detectron2.data import (
@@ -130,7 +131,7 @@ def build_kspr_model(
 ):
     cfg = get_cfg()
     add_ovd_config(cfg)
-    cfg.merge_from_file("/22liushoulong/first_paper/KSPR_Det/configs/coco/Base-OVD-RCNN-C4.yaml")
+    cfg.merge_from_file("configs/coco/Base-OVD-RCNN-C4.yaml")
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = 80
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.02
     cfg.MODEL.ROI_BOX_HEAD.ZEROSHOT_WEIGHT_PATH = str(zs_weight_path)
@@ -398,12 +399,12 @@ def main() -> None:
     p.add_argument("--lr", type=float, default=0.01)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--only", choices=["all", "baseline", "v6b"], default="all")
-    p.add_argument("--out-dir", type=Path, default=Path("/22liushoulong/first_paper/KSPR_Det/output/ovcoco_paired_train"))
+    p.add_argument("--out-dir", type=Path, default=Path("output/ovcoco_paired_train"))
     args = p.parse_args()
 
-    coco_root = Path("/22liushoulong/datasets/coco_real")
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe")
-    init_ckpt = Path("/22liushoulong/projects-zsfood-baselines/Detic-zsfood/Detic/models/Detic_OVCOCO_CLIP_R50_1x_max-size_caption.pth")
+    coco_root = Path("datasets/coco_real")
+    probe_dir = Path("output/coco_clip_probe")
+    init_ckpt = Path("checkpoints/Detic_OVCOCO_CLIP_R50_1x_max-size_caption.pth")
 
     seen_names = set(json.loads((coco_root / "zero-shot" / "mscoco_seen_classes.json").read_text())) - {"background"}
     unseen_names = set(json.loads((coco_root / "zero-shot" / "mscoco_unseen_classes.json").read_text()))

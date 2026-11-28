@@ -131,7 +131,7 @@ class DynamicRefinementModule:
 # refinement_module = DynamicRefinementModule(
 #     difficult_pairs_path="difficult_pairs_final.json",
 #     descriptions_path="descriptions_sentences_global_new.json",
-#     annotations_path="/22liushoulong/datasets/ZSFooD2/annotations/instances_val2017.json",
+#     annotations_path="datasets/ZSFooD2/annotations/instances_val2017.json",
 #     norm_temperature=50.0, # <-- 传入你的温度系数
 #     device="cuda"
 # )

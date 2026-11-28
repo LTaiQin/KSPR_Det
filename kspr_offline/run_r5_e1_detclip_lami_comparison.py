@@ -25,7 +25,8 @@ import clip
 import numpy as np
 import torch
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kspr_offline.probe_coco_prototypes import encode_texts_clip
 from kspr_offline.coco_descriptions_v4 import eval_score_matrix
 from kspr_offline.cub_kspr_vs_direct_llm import clean_name as clean_bird, infer_bird_factors
@@ -86,7 +87,7 @@ def build_detclip_food_def(dish: str) -> str:
 
 
 def eval_cub(model, device: str):
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/cub_kspr_probe")
+    probe_dir = Path("output/cub_kspr_probe")
     out_dir = probe_dir / "atlas_results"
     meta = json.loads((probe_dir / "cub_meta.json").read_text())
     names = [c["name"] for c in meta["categories_200"]]
@@ -182,7 +183,7 @@ def eval_cub(model, device: str):
 
 
 def eval_uec(model, device: str):
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/uecfood_kspr_probe")
+    probe_dir = Path("output/uecfood_kspr_probe")
     atlas_dir = probe_dir / "atlas_results"
     meta = json.loads((probe_dir / "meta.json").read_text())
     names = [c["name"] for c in meta["categories"]]
@@ -252,7 +253,7 @@ def main():
         "CUB-200": eval_cub(model, device),
         "UECFOOD256": eval_uec(model, device),
     }
-    out_p = Path("/22liushoulong/first_paper/docs/revision/r5_e1_detclip_lami_comparison.json")
+    out_p = Path("results/r5_e1_detclip_lami_comparison.json")
     out_p.write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(f"\nSaved R5-E1 results to {out_p}")
 

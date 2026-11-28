@@ -81,7 +81,7 @@ def load_coco_classes(coco_json_path):
 def draw_and_save_boxes_with_nms(
         instances_list: List[Instances],
         batched_inputs: List[Dict],
-        output_dir: str = "/22liushoulong/projects3/simple_model/output/images",
+        output_dir: str = "output/images",
         score_thresh: float = 0.5,
         iou_thresh: float = 0.5,
         class_names: Optional[List[str]] = None

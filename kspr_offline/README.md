@@ -24,8 +24,8 @@ This package implements the complete offline **Knowledge-Constrained Semantic Pr
 
 ```bash
 export KSPR_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
-export KSPR_MODEL="qwen4-max"
-export DASHSCOPE_API_KEY="your_key"
+export KSPR_MODEL="qwen2.5-vl-72b-instruct"
+export DASHSCOPE_API_KEY="your_api_key"
 # or pass --env-file /path/to/.env directly on the CLI
 ```
 
@@ -35,9 +35,9 @@ export DASHSCOPE_API_KEY="your_key"
 python kspr_offline/run_pipeline.py \
   --stage all \
   --domain food \
-  --all-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
-  --base-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
-  --train-images /22liushoulong/datasets/ZSFooD2/train2017 \
+  --all-ann datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
+  --base-ann datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
+  --train-images datasets/ZSFooD2/train2017 \
   --mode kspr \
   --out-dir output/kspr_offline_zsfood
 ```
@@ -51,8 +51,8 @@ This writes `output/kspr_offline_zsfood/kspr_prototypes_kspr.npy` with shape `(2
 python kspr_offline/run_pipeline.py \
   --stage reconstruct \
   --domain food \
-  --all-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
-  --base-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
+  --all-ann datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
+  --base-ann datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
   --mode direct_retrieval \
   --out-dir output/kspr_offline_zsfood
 
@@ -60,8 +60,8 @@ python kspr_offline/run_pipeline.py \
 python kspr_offline/run_pipeline.py \
   --stage reconstruct \
   --domain food \
-  --all-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
-  --base-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
+  --all-ann datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
+  --base-ann datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
   --mode no_atlas \
   --out-dir output/kspr_offline_zsfood
 
@@ -69,8 +69,8 @@ python kspr_offline/run_pipeline.py \
 python kspr_offline/run_pipeline.py \
   --stage reconstruct \
   --domain food \
-  --all-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
-  --base-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
+  --all-ann datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
+  --base-ann datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
   --mode shuffled_atlas --shuffle-seed 0 \
   --out-dir output/kspr_offline_zsfood
 ```
@@ -92,9 +92,9 @@ python kspr_offline/run_pipeline.py \
 
 ```bash
 python kspr_offline/eval_prototypes_crops.py \
-  --val-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
-  --base-ann /22liushoulong/datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
-  --val-images /22liushoulong/datasets/ZSFooD2/val2017 \
+  --val-ann datasets/ZSFooD2/zero-shot/instances_val2017_all_2_oriorder.json \
+  --base-ann datasets/ZSFooD2/zero-shot/instances_train2017_seen_2.json \
+  --val-images datasets/ZSFooD2/val2017 \
   --prototypes \
     class_name=output/kspr_offline_zsfood/class_name_baseline.npy \
     no_atlas=output/kspr_offline_zsfood/kspr_prototypes_no_atlas.npy \

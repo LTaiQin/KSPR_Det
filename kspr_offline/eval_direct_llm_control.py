@@ -19,7 +19,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kspr_offline.probe_coco_prototypes import encode_texts_clip
 from kspr_offline.coco_descriptions_v3 import CANONICAL_ANCHOR, DET_16_TEMPLATES
 from kspr_offline.coco_descriptions_v4 import eval_score_matrix
@@ -315,9 +316,9 @@ DIRECT_LLM_CONTROLLED: Dict[str, List[str]] = {
 
 def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    coco_root = Path("/22liushoulong/datasets/coco_real")
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe")
-    atlas_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_general_kspr_atlas")
+    coco_root = Path("datasets/coco_real")
+    probe_dir = Path("output/coco_clip_probe")
+    atlas_dir = Path("output/coco_general_kspr_atlas")
     ctrl_dir = atlas_dir / "direct_llm_control"
     ctrl_dir.mkdir(parents=True, exist_ok=True)
 

@@ -23,7 +23,8 @@ import clip
 import numpy as np
 import torch
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from kspr_offline.probe_coco_prototypes import encode_texts_clip
 from kspr_offline.coco_descriptions_v4 import eval_score_matrix
 
@@ -527,7 +528,7 @@ def clean_name(raw: str) -> str:
 
 
 def main():
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/cub_kspr_probe")
+    probe_dir = Path("output/cub_kspr_probe")
     out_dir = probe_dir / "atlas_results"
     out_dir.mkdir(parents=True, exist_ok=True)
 

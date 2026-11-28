@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Canonical Paper-Grade ZSFooD Evaluation on Final Converged Detector:
-  Checkpoint: /22liushoulong/projects3-food-baselines2/ovfooD/output/coco_ovd_RKD_PIS_WT/model_final.pth
+  Checkpoint: checkpoints/model_final.pth
   (Exact paper detector: Seen AP50 = 92.14, Unseen AP50 = 21.25, 228 classes: 177 Base / 51 Novel)
 
 Evaluates in ONE single forward pass across all 10,084 val2017 images (46,988 GT boxes):
@@ -31,7 +31,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import autocast
 from tqdm import tqdm
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from detectron2.config import get_cfg
 from detectron2.data import DatasetCatalog, MetadataCatalog, build_detection_test_loader
 from detectron2.data import detection_utils as d2_utils
@@ -82,12 +83,12 @@ def register_zsfood_val(zs_root: Path) -> str:
 
 
 def main():
-    zs_root = Path("/22liushoulong/datasets/ZSFooD2")
-    out_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/zsfood_r7_1_r3_6_eval")
+    zs_root = Path("datasets/ZSFooD2")
+    out_dir = Path("output/zsfood_r7_1_r3_6_eval")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    ckpt_path = "/22liushoulong/projects3-food-baselines2/ovfooD/output/coco_ovd_RKD_PIS_WT/model_final.pth"
-    orig_o_path = "/22liushoulong/projects3-food-baselines2/ovfoodD_simple/datasets/zeroshot_weights/coco_clip_a+photo+cname_o.npy"
+    ckpt_path = "checkpoints/model_final.pth"
+    orig_o_path = "datasets/zeroshot_weights/coco_clip_a+photo+cname_o.npy"
 
     tr_data = json.loads((zs_root / "annotations" / "instances_train2017_base.json").read_text())
     va_data = json.loads((zs_root / "annotations" / "instances_val2017_all.json").read_text())
@@ -198,7 +199,7 @@ def main():
     ds_name = register_zsfood_val(zs_root)
     cfg = get_cfg()
     add_ovd_config(cfg)
-    cfg.merge_from_file("/22liushoulong/first_paper/KSPR_Det/configs/coco/Base-OVD-RCNN-C4.yaml")
+    cfg.merge_from_file("configs/coco/Base-OVD-RCNN-C4.yaml")
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = 228
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.05
     cfg.MODEL.RPN.POST_NMS_TOPK_TEST = 300

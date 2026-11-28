@@ -20,7 +20,8 @@ import torch.nn.functional as F
 from torch.cuda.amp import autocast
 from tqdm import tqdm
 
-sys.path.insert(0, "/22liushoulong/first_paper/KSPR_Det")
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from detectron2.config import get_cfg
 from detectron2.data import build_detection_test_loader
 from detectron2.modeling import build_model
@@ -56,12 +57,12 @@ DETCLIP_COCO_DEFS = {
 
 
 def main():
-    coco_root = Path("/22liushoulong/datasets/coco_real")
-    probe_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe")
-    atlas_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/coco_general_kspr_atlas")
+    coco_root = Path("datasets/coco_real")
+    probe_dir = Path("output/coco_clip_probe")
+    atlas_dir = Path("output/coco_general_kspr_atlas")
     out_dir = atlas_dir / "r5_e1_det_eval"
     out_dir.mkdir(parents=True, exist_ok=True)
-    ckpt_path = "/22liushoulong/projects3-food-baselines2/CLIFF_SGFE_SACB_prompt/saved_models/coco_ovd_rkd_old.pth"
+    ckpt_path = "checkpoints/coco_ovd_rkd_old.pth"
 
     seen_names = set(json.loads((coco_root / "zero-shot" / "mscoco_seen_classes.json").read_text())) - {"background"}
     unseen_names = set(json.loads((coco_root / "zero-shot" / "mscoco_unseen_classes.json").read_text()))
@@ -116,7 +117,7 @@ def main():
     ds_name = register_real_ovcoco_val(coco_root)
     cfg = get_cfg()
     add_ovd_config(cfg)
-    cfg.merge_from_file("/22liushoulong/first_paper/KSPR_Det/configs/coco/Base-OVD-RCNN-C4.yaml")
+    cfg.merge_from_file("configs/coco/Base-OVD-RCNN-C4.yaml")
     cfg.MODEL.ROI_HEADS.NUM_CLASSES = 80
     cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.02
     cfg.MODEL.ROI_BOX_HEAD.ZEROSHOT_WEIGHT_PATH = str(probe_dir / "coco80_photo_baseline.npy")

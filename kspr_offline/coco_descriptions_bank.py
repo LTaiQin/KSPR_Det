@@ -905,5 +905,5 @@ def export_bank(out_path: Path) -> Path:
 
 
 if __name__ == "__main__":
-    p = export_bank(Path("/22liushoulong/first_paper/KSPR_Det/output/coco_clip_probe/coco_visual_descriptions.json"))
+    p = export_bank(Path("output/coco_clip_probe/coco_visual_descriptions.json"))
     print(f"Exported {len(COCO_VISUAL_BANK)} COCO classes to {p}")

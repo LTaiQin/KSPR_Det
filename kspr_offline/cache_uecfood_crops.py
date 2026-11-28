@@ -81,8 +81,8 @@ def extract_crops(coco_json: Path, img_dir: Path, model, preprocess, device: str
 
 def main():
     t0 = time.time()
-    root = Path("/22liushoulong/datasets/uecfood256")
-    out_dir = Path("/22liushoulong/first_paper/KSPR_Det/output/uecfood_kspr_probe")
+    root = Path("datasets/uecfood256")
+    out_dir = Path("output/uecfood_kspr_probe")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tr_json = root / "annotations" / "instances_train2017_base.json"
