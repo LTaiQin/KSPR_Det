@@ -6,3 +6,10 @@ output/
 *.pth
 *.pkl
 *.npz
+
+# Paper figure plotting scripts (local only, not needed for model release)
+kspr_offline/generate_fig4_r7_2_editorial.py
+kspr_offline/generate_r3_4_figure3_from_original.py
+kspr_offline/generate_r3_4_figure3_with_gt.py
+kspr_offline/generate_r3_5_prototype_eval_and_plots.py
+kspr_offline/generate_r7_2_and_r5_m1b_figures.py
