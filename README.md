@@ -41,7 +41,7 @@ All **29 `.npy` prototype matrices** are included under [`weights/prototypes/`](
 | Stanford Cars — KSPR | `22.86 / 70.08 / 58.04` | [`stanford_cars_kspr_iter6.npy`](weights/prototypes/fine_grained_domains/stanford_cars_kspr_iter6.npy) | [Weights](https://huggingface.co/TaiQin/KSPR-Det/resolve/main/stanford_cars_kspr.pth) |
 | CUB-200-2011 — KSPR Prototype | `67.86%` Novel Top-1 | [`cub200_kspr_iter16.npy`](weights/prototypes/fine_grained_domains/cub200_kspr_iter16.npy) | — (frozen CLIP) |
 
-> Multi-seed verification logs (18 runs) are bundled in [`logs_three_seeds/`](logs_three_seeds/) (`python tools/verify_three_seed_logs.py`), and additional evaluation JSONs are in [`results/`](results/).
+> Multi-seed verification logs (18 runs) are bundled in [`logs_three_seeds/`](logs_three_seeds/) (`python tools/verify_three_seed_logs.py`).
 
 ---
 
